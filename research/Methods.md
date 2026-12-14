@@ -1,0 +1,81 @@
+# SayWhere • What the numbers mean
+
+The presentation compares two ways of ordering questions. Neither has been tested on emergency calls. The model uses map labels as the answers, so it tests distinguishability under ideal replies. It does not test a witness's ability to identify a road, a phone's real bearing accuracy or ambulance response.
+
+## Slides 9, 10 and 20 • Up to two questions
+
+[Source data](Bench/redteam.csv) · [Follow-up counts](Bench/second-questions.csv) · [Reproduction script](Bench/redteam.py) · [Geography and sources](Geography.md)
+
+Take 45 crossing records, use either road as the target, then move the estimated centre in eight directions. That gives 720 cases for each setting. The same cases appear in every comparison. Distances are assumptions, not handset readings. A single remaining map way is correct only if its ID equals the target. No match and multiple remaining ways both count as unresolved. A way ID does not establish a navigable route.
+
+The level-first rule checks bridge status, then name when useful. The adaptive rule switches to names first only when no candidate is worse off and some would retain fewer alternatives. It offers the other question if useful. Each question requires two to four distinct known options. A missing label can keep a choice open. A witness who cannot tell should say so even if one option remains.
+
+| Shift / radius | Level-first correct / wrong / open | Adaptive correct / wrong / open | Level-first cases with two questions | Adaptive cases with two questions |
+|---|---|---|---:|---:|
+| 8 / 10 m | 433 / 0 / 287 | 433 / 0 / 287 | 124 | 45 |
+| 18 / 10 m | 157 / 215 / 348 | 157 / 215 / 348 | 28 | 22 |
+| 18 / 20 m | 301 / 0 / 419 | 301 / 0 / 419 | 272 | 200 |
+| 18 / 30 m | 203 / 0 / 517 | 203 / 0 / 517 | 399 | 376 |
+
+At the 8 m shift, 124 minus 45 gives 79 fewer cases requiring a second question. No timing was measured. At 18 m with a 10 m search, 454 cases exclude the target entirely. A wrong singleton is possible in both strategies. At 20 m or 30 m the target is inside by construction. The assumptions favour good labels. Rerunning on the same city is not independent validation.
+
+To replicate, use a separate copy with Python 3.14 and Shapely 2.2. Run python redteam.py from research/Bench. Rows both and follow are the level-first and adaptive two-step strategies. The last four console lines begin with shift, radius and the two follow-up counts, transcribed to second-questions.csv. Scripts regenerate tables, so preserve original files before rerunning.
+
+## Development history • One question only
+
+The remaining sections show the earlier, single-question experiments and the sign test. The 414 and 338 results below precede the follow-up in the presentation. They answer a different question from the 433 final matches.
+
+## 1. Which question should come first?
+
+**Baseline.** Take the two road-way IDs at each of 45 candidate intersections as two possible targets. Centre a search on the exact horizontal crossing. A target is one map way, not a verified drivable approach. Each scenario assumes the witness knows the target's mapped attributes. Repeated scenarios are correlated. There is no real call, person or model trained on outcomes.
+
+**Ablation.** The fixed rule asks bridge versus ground. The name rule asks the mapped road name. Unknown names stay possible. A missing bridge and tunnel tag is treated as ground, which may be wrong. Only questions with 2–4 distinct known answers are available. If the target has no answer, keep all options. For both rules an “unknown” reply keeps every possibility.
+
+**First attempt.** Choose the question with the smallest worst remaining group, defaulting to level on ties. At 30 m that left 8 single matches versus 10 for a fixed level question. A better worst case can make individual choices worse.
+
+**Revision.** Start with level. Try the road-name question against every possible target in the candidate set. Switch only if it leaves no more options for every target and strictly fewer for at least one. This guards against losing specificity under ideal knowledge. It cannot establish that a name is easier to answer. When the name is unavailable or unfamiliar, fall back to level or unknown. If a single option remains, check it with the witness. Never auto-send.
+
+| Radius | Level only | Name only | First attempt | Revised |
+|---|---:|---:|---:|---:|
+| 5 m | 71 | 37 | 79 | 79 |
+| 10 m | 52 | 30 | 62 | 63 |
+| 20 m | 16 | 12 | 20 | 23 |
+| 30 m | 10 | 4 | 8 | 13 |
+
+Each cell counts single correct targets out of 90. The revised rule is designed to do at least as well here. This comparison motivated the rule and is not an independent validation set. “Bridge” is a map attribute, not a witness’s guaranteed interpretation. The comparison does not test service road, travel direction, ramp classification, response time or human effort.
+
+## 2. What happens when the point is wrong?
+
+Apply offsets in eight equal directions to each crossing. Each row reuses 720 cases. Report one exact way ID as correct or wrong. No result or multiple options are unresolved. The assumed centre represents the estimated incident, not the witness. The offsets and radii are stress conditions. They are not sensor specifications.
+
+| Shift / search | True way absent | Level only correct / wrong / unresolved | Revised correct / wrong / unresolved |
+|---|---:|---:|---:|
+| 8 / 10 m | 0 | 338 / 0 / 382 | 414 / 0 / 306 |
+| 18 / 10 m | 454 | 128 / 208 / 384 | 149 / 210 / 361 |
+| 18 / 20 m | 0 | 167 / 0 / 553 | 222 / 0 / 498 |
+| 18 / 30 m | 0 | 68 / 0 / 652 | 84 / 0 / 636 |
+
+The assisted rule improves the first condition by 76 single matches out of 720. When the target lies outside the radius, it can yield **more wrong single matches**. The zero wrong counts in the larger windows arise because the crossing is inside those windows by construction and the answers are ideal. A real phone does not know its true offset.
+
+**Product decision.** Treat the initial circle as a display hint. Expand it when the estimated uncertainty warrants it and compare alternatives before proposing a road. If a wider plausible area introduces another plausible level or side, demote the answer to “check road”. No reliable uncertainty estimate means manual selection or unknown. Never infer that a single map candidate proves road identity.
+
+## 3. Can a sign reading be trusted?
+
+Windows OCR (en-US) processed generated images locally. The first batch used 30 clear, 15 difficult and 15 controls. Thirty clear and seven difficult labels matched exactly after uppercasing and normalizing whitespace. The first test revealed that a fragment could contain a plausible number. For the second batch we required GATE, EXIT or PILLAR followed by one to three digits and no other content. These are desktop synthetic tests, not photographs or Android ML Kit results.
+
+| Second batch | Correct and relevant | Withheld | Misleading if used |
+|---|---:|---:|---:|
+| 60 clear | 60 | 0 | 0 |
+| 60 stress | 26 | 19 | 15 |
+| 30 control strings | 0 | 30 | 0 |
+| 30 valid signs assigned to the wrong place | 0 | 0 | 30 |
+
+The 15 stress failures deliberately hide the last digit. The image no longer contains it. The model read the visible characters. Mistaking partial evidence for a complete identifier is the failure. All 30 decoys are legible by design and carry no location evidence. Their failure illustrates a missing relevance check. No observed false-acceptance rate for people follows from either condition. See [the original](figures/original.png) and [masked test 064](figures/occluded.png).
+
+**Product decision.** Check proximity to the incident, ask whether the entire sign can be seen and collect the digits independently before showing a suggestion. If those checks fail or the numbers disagree, omit the number. Do not ask someone to move closer or keep scanning. Keep camera input optional. A second read of the same occlusion is not independent evidence. If independent confirmation slows the call, drop the sign step. This revised human interaction remains untested.
+
+## Reproduction
+
+In research/Bench use Python 3.14 with Shapely 2.2 and Pillow. Run offsets.py to regenerate both map CSVs from the sibling GeoJSON and crossing table. Run score.py to reconstruct the OCR grade tables from the captured readings and labels. To recreate the synthetic PNGs on Windows with the listed system fonts, run signs.py and challenge.py. The second set uses seed 15122026. The provided Windows PowerShell recognizer script processes the first set. The companion challenge script processes the second. Both use a locally installed en-US recognizer. Compare to the supplied readings before replacing them. A different recognizer, font version or device may change results.
+
+No bootstrap confidence interval or statistical significance is claimed. This is a deterministic test of geometry and assumptions. © OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright. See Geography.md for the source extract, filtering and full technical limitations.

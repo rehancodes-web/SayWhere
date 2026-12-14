@@ -1,0 +1,66 @@
+[
+  {
+    "through": "secondary",
+    "max_spacing_m": 15,
+    "total_km": 6.368,
+    "oneway_km": 6.356,
+    "paired_km": 3.608,
+    "paired_pct": 56.65
+  },
+  {
+    "through": "secondary",
+    "max_spacing_m": 25,
+    "total_km": 6.368,
+    "oneway_km": 6.356,
+    "paired_km": 5.126,
+    "paired_pct": 80.5
+  },
+  {
+    "through": "secondary",
+    "max_spacing_m": 30,
+    "total_km": 6.368,
+    "oneway_km": 6.356,
+    "paired_km": 5.222,
+    "paired_pct": 82.01
+  },
+  {
+    "through": "secondary",
+    "max_spacing_m": 40,
+    "total_km": 6.368,
+    "oneway_km": 6.356,
+    "paired_km": 5.326,
+    "paired_pct": 83.64
+  },
+  {
+    "through": "tertiary",
+    "max_spacing_m": 15,
+    "total_km": 9.077,
+    "oneway_km": 8.334,
+    "paired_km": 3.608,
+    "paired_pct": 39.74
+  },
+  {
+    "through": "tertiary",
+    "max_spacing_m": 25,
+    "total_km": 9.077,
+    "oneway_km": 8.334,
+    "paired_km": 5.556,
+    "paired_pct": 61.21
+  },
+  {
+    "through": "tertiary",
+    "max_spacing_m": 30,
+    "total_km": 9.077,
+    "oneway_km": 8.334,
+    "paired_km": 5.883,
+    "paired_pct": 64.81
+  },
+  {
+    "through": "tertiary",
+    "max_spacing_m": 40,
+    "total_km": 9.077,
+    "oneway_km": 8.334,
+    "paired_km": 6.5,
+    "paired_pct": 71.61
+  }
+]

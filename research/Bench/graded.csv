@@ -1,0 +1,61 @@
+﻿id,group,target,raw,raw exact,after filter,status,ms
+01,clear,GATE 4,GATE 4,1,GATE 4,correct,41.61
+02,clear,PILLAR 21,PILLAR 21,1,PILLAR 21,correct,12.78
+03,clear,EXIT 38,EXIT 38,1,EXIT 38,correct,16.59
+04,clear,GATE 55,GATE 55,1,GATE 55,correct,11.22
+05,clear,PILLAR 72,PILLAR 72,1,PILLAR 72,correct,10.71
+06,clear,EXIT 89,EXIT 89,1,EXIT 89,correct,17.32
+07,clear,GATE 9,GATE 9,1,GATE 9,correct,18.73
+08,clear,PILLAR 26,PILLAR 26,1,PILLAR 26,correct,20.73
+09,clear,EXIT 43,EXIT 43,1,EXIT 43,correct,17.34
+10,clear,GATE 60,GATE 60,1,GATE 60,correct,19.1
+11,clear,PILLAR 77,PILLAR 77,1,PILLAR 77,correct,11.51
+12,clear,EXIT 94,EXIT 94,1,EXIT 94,correct,18.27
+13,clear,GATE 14,GATE 14,1,GATE 14,correct,15.88
+14,clear,PILLAR 31,PILLAR 31,1,PILLAR 31,correct,11.36
+15,clear,EXIT 48,EXIT 48,1,EXIT 48,correct,16.15
+16,clear,GATE 65,GATE 65,1,GATE 65,correct,16.28
+17,clear,PILLAR 82,PILLAR 82,1,PILLAR 82,correct,14.93
+18,clear,EXIT 2,EXIT 2,1,EXIT 2,correct,13.39
+19,clear,GATE 19,GATE 19,1,GATE 19,correct,12.86
+20,clear,PILLAR 36,PILLAR 36,1,PILLAR 36,correct,9.55
+21,clear,EXIT 53,EXIT 53,1,EXIT 53,correct,14.03
+22,clear,GATE 70,GATE 70,1,GATE 70,correct,6.82
+23,clear,PILLAR 87,PILLAR 87,1,PILLAR 87,correct,6.69
+24,clear,EXIT 7,EXIT 7,1,EXIT 7,correct,11.42
+25,clear,GATE 24,GATE 24,1,GATE 24,correct,12.85
+26,clear,PILLAR 41,PILLAR 41,1,PILLAR 41,correct,12.7
+27,clear,EXIT 58,EXIT 58,1,EXIT 58,correct,11.78
+28,clear,GATE 75,GATE 75,1,GATE 75,correct,11.36
+29,clear,PILLAR 92,PILLAR 92,1,PILLAR 92,correct,8.28
+30,clear,EXIT 12,EXIT 12,1,EXIT 12,correct,10.54
+31,difficult,GATE 29,29,0,,abstain,13.67
+32,difficult,PILLAR 46,ILLAR 4,0,,abstain,10.72
+33,difficult,EXIT 63,,0,,abstain,9.14
+34,difficult,GATE 80,GATE 80,1,GATE 80,correct,12.18
+35,difficult,PILLAR 97,PILLAR 97,1,PILLAR 97,correct,16.51
+36,difficult,EXIT 17,,0,,abstain,7.29
+37,difficult,GATE 34,GATE 34,1,GATE 34,correct,12.61
+38,difficult,PILLAR 51,,0,,abstain,7.94
+39,difficult,EXIT 68,,0,,abstain,14.12
+40,difficult,GATE 85,GATE 85,1,GATE 85,correct,12.76
+41,difficult,PILLAR 5,,0,,abstain,10.9
+42,difficult,EXIT 22,EXIT 22,1,EXIT 22,correct,12.1
+43,difficult,GATE 39,,0,,abstain,7.65
+44,difficult,PILLAR 56,PILLAR 56,1,PILLAR 56,correct,14.15
+45,difficult,EXIT 73,EXIT 73,1,EXIT 73,correct,11.21
+46,control,,,0,,abstain,2.55
+47,control,,,0,,abstain,2.54
+48,control,,,0,,abstain,3.86
+49,control,,PARK,0,,abstain,12.43
+50,control,,STOP,0,,abstain,9.19
+51,control,,,0,,abstain,2.4
+52,control,,,0,,abstain,2.74
+53,control,,,0,,abstain,8.22
+54,control,,PARK,0,,abstain,11.84
+55,control,,STOP,0,,abstain,8.89
+56,control,,,0,,abstain,2.27
+57,control,,,0,,abstain,4.38
+58,control,,,0,,abstain,5.94
+59,control,,PARK,0,,abstain,9.92
+60,control,,STOP,0,,abstain,9.68

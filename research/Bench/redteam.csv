@@ -1,0 +1,25 @@
+shift,radius,strategy,exact,wrong singleton,unresolved
+8,10,level,338,0,382
+8,10,name,179,0,541
+8,10,adaptive,414,0,306
+8,10,both,433,0,287
+8,10,follow,433,0,287
+8,10,unknown,0,0,720
+18,10,level,128,208,384
+18,10,name,99,124,497
+18,10,adaptive,149,210,361
+18,10,both,157,215,348
+18,10,follow,157,215,348
+18,10,unknown,41,111,568
+18,20,level,167,0,553
+18,20,name,72,0,648
+18,20,adaptive,222,0,498
+18,20,both,301,0,419
+18,20,follow,301,0,419
+18,20,unknown,0,0,720
+18,30,level,68,0,652
+18,30,name,17,0,703
+18,30,adaptive,84,0,636
+18,30,both,203,0,517
+18,30,follow,203,0,517
+18,30,unknown,0,0,720
