@@ -1,10 +1,10 @@
-"""Offline decision exercise. Run in Evidence/Bench with Python 3.14 and Shapely 2.2."""
+"""Offline decision exercise. Run in Research/Tests with Python 3.14 and Shapely 2.2."""
 from shapely.geometry import LineString,Point
 from pathlib import Path
 import csv,json,statistics
 roads={}
 def xy(x,y):return (float(x)-77.623)*108380,(float(y)-12.918)*111195
-for item in json.loads(Path('../Silk-Board.geojson').read_text(encoding='utf8'))['features']:
+for item in json.loads(Path('../Silk_Board.geojson').read_text(encoding='utf8'))['features']:
  t=item['properties']
  if 'osm_way' not in t:continue
  name=t.get('name','').casefold().strip()
@@ -17,7 +17,7 @@ def split(c,attr):
 def result(c,attr,actual):
  return split(c,attr).get(roads[actual][attr],c)
 rows=list(csv.DictReader(open('../Crossings.csv',encoding='utf-8-sig')))
-with open('map-tests.csv','w',newline='',encoding='utf8') as f:
+with open('Map_Test_Results.csv','w',newline='',encoding='utf8') as f:
  w=csv.writer(f);w.writerow(['crossing','code','target way','radius m','before','fixed level','fixed name','adaptive','question','after unknown','wrong answer can exclude target','guarded','guarded question'])
  for radius in [5,10,20,30]:
   counts=[]

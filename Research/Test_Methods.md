@@ -4,7 +4,7 @@ The presentation compares two ways of ordering questions. Neither has been teste
 
 ## Deck slide 7 • Up to two questions
 
-[Source data](Bench/redteam.csv) · [Follow-up counts](Bench/second-questions.csv) · [Reproduction script](Bench/redteam.py) · [Geography and sources](Geography.md)
+[Source data](Tests/Red_Team_Results.csv) · [Follow-up counts](Tests/Second_Questions.csv) · [Reproduction script](Tests/Red_Team.py) · [Geography and sources](Geography.md)
 
 Take 45 crossing records, use either road as the target, then move the estimated centre in eight directions. That gives 720 cases for each setting. The same cases appear in every comparison. Distances are assumptions, not handset readings. A single remaining map way is correct only if its ID equals the target. No match and multiple remaining ways both count as unresolved. A way ID does not establish a navigable route.
 
@@ -19,7 +19,7 @@ The level-first rule checks bridge status, then name when useful. The adaptive r
 
 At the 8 m shift, 124 minus 45 gives 79 fewer cases requiring a second question. No timing was measured. At 18 m with a 10 m search, 454 cases exclude the target entirely. A wrong singleton is possible in both strategies. At 20 m or 30 m the target is inside by construction. The assumptions favour good labels. Rerunning on the same city is not independent validation.
 
-To replicate, use a separate copy with Python 3.14 and Shapely 2.2. Run python redteam.py from research/Bench. Rows both and follow are the level-first and adaptive two-step strategies. The last four console lines begin with shift, radius and the two follow-up counts, transcribed to second-questions.csv. Scripts regenerate tables, so preserve original files before rerunning.
+To replicate, use a separate copy with Python 3.14 and Shapely 2.2. Run python Red_Team.py from Research/Tests. Rows both and follow are the level-first and adaptive two-step strategies. The last four console lines begin with shift, radius and the two follow-up counts, transcribed to Second_Questions.csv. Scripts regenerate tables, so preserve original files before rerunning.
 
 ## Development history • One question only
 
@@ -70,12 +70,12 @@ Windows OCR (en-US) processed generated images locally. The first batch used 30 
 | 30 control strings | 0 | 30 | 0 |
 | 30 valid signs assigned to the wrong place | 0 | 0 | 30 |
 
-The 15 stress failures deliberately hide the last digit. The image no longer contains it. The model read the visible characters. Mistaking partial evidence for a complete identifier is the failure. All 30 decoys are legible by design and carry no location evidence. Their failure illustrates a missing relevance check. No observed false-acceptance rate for people follows from either condition. See [the original](figures/original.png) and [masked test 064](figures/occluded.png).
+The 15 stress failures deliberately hide the last digit. The image no longer contains it. The model read the visible characters. Mistaking partial evidence for a complete identifier is the failure. All 30 decoys are legible by design and carry no location evidence. Their failure illustrates a missing relevance check. No observed false-acceptance rate for people follows from either condition. See [the original](Figures/Sign_Original.png) and [masked test 064](Figures/Sign_Covered.png).
 
 **Product decision.** Check proximity to the incident, ask whether the entire sign can be seen and collect the digits independently before showing a suggestion. If those checks fail or the numbers disagree, omit the number. Do not ask someone to move closer or keep scanning. Keep camera input optional. A second read of the same occlusion is not independent evidence. If independent confirmation slows the call, drop the sign step. This revised human interaction remains untested.
 
 ## Reproduction
 
-In research/Bench use Python 3.14 with Shapely 2.2 and Pillow. Run offsets.py to regenerate both map CSVs from the sibling GeoJSON and crossing table. Run score.py to reconstruct the OCR grade tables from the captured readings and labels. To recreate the synthetic PNGs on Windows with the listed system fonts, run signs.py and challenge.py. The second set uses seed 15122026. The provided Windows PowerShell recognizer script processes the first set. The companion challenge script processes the second. Both use a locally installed en-US recognizer. Compare to the supplied readings before replacing them. A different recognizer, font version or device may change results.
+In Research/Tests use Python 3.14 with Shapely 2.2 and Pillow. Run GPS_Offset_Test.py to regenerate both map CSVs from the sibling GeoJSON and crossing table. Run Sign_Score.py to reconstruct the OCR grade tables from the captured readings and labels. To recreate the synthetic PNGs on Windows with the listed system fonts, run Sign_Test.py and Hard_Sign_Test.py. The second set uses seed 15122026. The provided Windows PowerShell recognizer script processes the first set. The companion challenge script processes the second. Both use a locally installed en-US recognizer. Compare to the supplied readings before replacing them. A different recognizer, font version or device may change results.
 
 No bootstrap confidence interval or statistical significance is claimed. This is a deterministic test of geometry and assumptions. © OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright. See Geography.md for the source extract, filtering and full technical limitations.

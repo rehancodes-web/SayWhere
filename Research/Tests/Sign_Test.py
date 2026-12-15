@@ -2,7 +2,7 @@ from PIL import Image,ImageFont,ImageDraw,ImageFilter
 from pathlib import Path
 import csv
 out=Path('signs');out.mkdir(exist_ok=True)
-with open('labels.csv','w',newline='') as f:
+with open('Sign_Labels.csv','w',newline='') as f:
  w=csv.writer(f);w.writerow(['id','group','expected'])
  for j in range(60):
   category='clear' if j<30 else 'difficult' if j<45 else 'control'

@@ -3,7 +3,7 @@ from pathlib import Path
 import csv,random
 rng=random.Random(15122026)
 dest=Path('challenge');dest.mkdir(exist_ok=True)
-with open('challenge-labels.csv','w',newline='') as f:
+with open('Hard_Sign_Labels.csv','w',newline='') as f:
  w=csv.writer(f);w.writerow(['id','group','printed','relevant'])
  for j in range(180):
   kind=['clear','stress','other','decoy'][j//60 if j<120 else 2+(j-120)//30]

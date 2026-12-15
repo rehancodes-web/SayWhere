@@ -2,7 +2,7 @@
 
 **Question.** Can a listener identify the incident road from the first description, with fewer follow-ups and no delay before the simulated call?
 
-Use ten consenting adults as witnesses. Assign a fresh listener to each witness. Rotate three fictional scenes across the three methods in [Pilot.csv](Pilot.csv). Keep the listener blind to the method, source diagram and correct answer. Do not use real emergency numbers, personal information, traffic exposure or patient images. All simulated call controls are inert, and the app opens on "Training simulation. No one will be contacted."
+Use ten consenting adults as witnesses. Assign a fresh listener to each witness. Rotate three fictional scenes across the three methods in [Pilot_Scores.csv](Pilot_Scores.csv). Keep the listener blind to the method, source diagram and correct answer. Do not use real emergency numbers, personal information, traffic exposure or patient images. All simulated call controls are inert, and the app opens on "Training simulation. No one will be contacted."
 
 ## Conditions
 

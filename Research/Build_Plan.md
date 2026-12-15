@@ -16,7 +16,7 @@ The app opens on “Training simulation. No one will be contacted.” The first 
 
 - One foreground activity with a small explicit state machine and a template renderer that can be unit tested.
 - The current exercise lives in memory only. It is cleared on finish, discard, expiry or process loss, and old details never come back in a new drill.
-- Road candidates come from a bundled local extract of the Silk Board area (© OpenStreetMap contributors, ODbL 1.0). The question order follows the adaptive rule in [Methods](Methods.md), and a single remaining candidate still needs the witness to confirm it.
+- Road candidates come from a bundled local extract of the Silk Board area (© OpenStreetMap contributors, ODbL 1.0). The question order follows the adaptive rule in [Methods](Test_Methods.md), and a single remaining candidate still needs the witness to confirm it.
 - Camera permission is requested only after Scan. One cropped sign is processed in memory, the frame is released and the camera closes on success, failure or cancel.
 - Sign recognition uses bundled ML Kit Latin text recognition (about 4 MB per ABI, minSdk 23). Its output is untrusted text: bound its length, strip control characters and never treat it as a link, phone number or road level. Conflicting signs mean manual choice or skip.
 - ML Kit has no Kannada script, so Kannada signs are typed in. ML Kit may send usage data to Google when online, so demos run in airplane mode.
@@ -38,7 +38,7 @@ Large tap zones, edit buttons on every read-back line, high contrast, plain lang
 
 ## Pilot decision rule, set before the drill
 
-The [pilot](Pilot.md) compares a map pin alone, a paper script and SayWhere. SayWhere earns its place only if at least two more of ten listeners pick the right road than with the pin alone, with no extra wrong details and no slower start to the mock call. Scanning stays only if it improves accuracy or read-back time without costing correctness. If every method scores at ceiling, test harder matched scenes. If the paper script does as well, report that and drop what does not help.
+The [pilot](Pilot_Plan.md) compares a map pin alone, a paper script and SayWhere. SayWhere earns its place only if at least two more of ten listeners pick the right road than with the pin alone, with no extra wrong details and no slower start to the mock call. Scanning stays only if it improves accuracy or read-back time without costing correctness. If every method scores at ceiling, test harder matched scenes. If the paper script does as well, report that and drop what does not help.
 
 ## Questions judges may ask
 

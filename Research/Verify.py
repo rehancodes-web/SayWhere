@@ -10,7 +10,7 @@ def dig(x,y):
  return s[:3]+'-'+s[3:6]+'-'+s[6:]
 assert dig(77.6224,12.918)=='4P3-JM5-64KJ'
 def props(name):return json.loads(Path(name).read_text(encoding='utf8'))['features']
-roads={a['properties']['osm_way']:(a['properties'],shape(a['geometry'])) for a in props('Silk-Board.geojson') if 'osm_way' in a['properties']}
+roads={a['properties']['osm_way']:(a['properties'],shape(a['geometry'])) for a in props('Silk_Board.geojson') if 'osm_way' in a['properties']}
 rows=[]
 for (a,(t,l)),(b,(u,m)) in itertools.combinations(roads.items(),2):
  if 'yes'!=t.get('bridge') and 'yes'!=u.get('bridge'):continue
@@ -25,7 +25,7 @@ with open('Crossings.csv','w',encoding='utf-8-sig',newline='') as out:
  w=csv.writer(out);w.writerow(['OSM A','OSM B','A','B','Layer A','Layer B','Latitude','Longitude','DIGIPIN']);w.writerows(rows)
 ref=next(r for r in rows if set(r[:2])=={40696221,27555707})
 print(len(rows),len(set(r[-1] for r in rows)),ref)
-places=props('Bengaluru-Stacked-Roads.geojson')
+places=props('Bengaluru_Stacked_Roads.geojson')
 spots=[x for x in places if x['geometry']['type']=='Point']
 print(len(spots),sum(x['properties']['crossings'] for x in spots))
 def metric(x,y,z=None):return (x-ref[7])*108380,(y-ref[6])*111195

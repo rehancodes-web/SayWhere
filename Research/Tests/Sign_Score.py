@@ -1,11 +1,11 @@
 import re,csv,statistics,collections
 from pathlib import Path
 def grade(prefix):
- labels=list(csv.DictReader(open(prefix+'labels.csv')))
- readings=list(csv.DictReader(open(prefix+'readings.csv',encoding='utf-8-sig')))
+ labels=list(csv.DictReader(open(prefix+'Sign_Labels.csv')))
+ readings=list(csv.DictReader(open(prefix+'Sign_Readings.csv',encoding='utf-8-sig')))
  assert [r['id'] for r in readings]==[r['id'] for r in labels]
  totals=collections.defaultdict(collections.Counter)
- with open(prefix+'graded.csv','w',newline='',encoding='utf-8-sig') as f:
+ with open(prefix+'Sign_Graded.csv','w',newline='',encoding='utf-8-sig') as f:
   w=csv.writer(f);w.writerow(['id','group','target','raw','raw exact','after filter','status','ms'])
   for t,r in zip(labels,readings):
    raw=' '.join(r['raw'].upper().split())
@@ -17,4 +17,4 @@ def grade(prefix):
    w.writerow([r['id'],t['group'],expected,raw,int(good and raw==expected),raw if passed else '',verdict,r['ms']])
  print(prefix,dict(totals),statistics.median(float(r['ms']) for r in readings))
 if __name__=='__main__':
- grade('');grade('challenge-')
+ grade('');grade('Hard_')

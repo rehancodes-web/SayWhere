@@ -1,6 +1,6 @@
-"""Run next to ambiguity.py. Counterfactual sensitivity, never observed caller performance."""
+"""Run next to Map_Test.py. Counterfactual sensitivity, never observed caller performance."""
 import csv,math,collections
-from ambiguity import *
+from Map_Test import *
 samples=[]
 for shift,radius in [(8,10),(18,10),(18,20),(18,30)]:
  cases=[]
@@ -25,5 +25,5 @@ for shift,radius in [(8,10),(18,10),(18,20),(18,30)]:
   counts=collections.Counter(z[method] for z in cases)
   samples.append([shift,radius,method,counts['hit'],counts['miss'],counts['open']])
  print(shift,radius,sum(z['fixed2'] for z in cases),sum(z['extra'] for z in cases),samples[-6:],sum(z['wrong_possible'] for z in cases),sum(z['uses_name'] for z in cases),len(set(z['pair'] for z in cases if z['changed'])))
-with open('redteam.csv','w',newline='') as out:
+with open('Red_Team_Results.csv','w',newline='') as out:
  w=csv.writer(out);w.writerow(['shift','radius','strategy','exact','wrong singleton','unresolved']);w.writerows(samples)

@@ -1,8 +1,8 @@
-"""Perturb the search centre. Run after ambiguity.py in Evidence/Bench."""
-from ambiguity import *
+"""Perturb the search centre. Run after Map_Test.py in Research/Tests."""
+from Map_Test import *
 from math import sin,cos,radians
 from collections import Counter
-with open('offset-tests.csv','w',newline='',encoding='utf8') as f:
+with open('GPS_Offset_Results.csv','w',newline='',encoding='utf8') as f:
  w=csv.writer(f);w.writerow(['offset m','radius m','direction deg','pair','target','present','fixed level','guarded'])
  for shift,radius in [(8,10),(18,10),(18,20),(18,30)]:
   fixed=Counter();guarded=Counter();missing=0

@@ -6,7 +6,7 @@
 
 **Second fixed point.** A crossing of ways 40696221 and 1254771465 yields 4P3-JM5-T9J4. Both ways have explicitly tagged elevated layers. “On a flyover” alone fails this example. A more useful prompt would ask which named road or ramp the person saw.
 
-**Local extract.** 15 December 2026 IST. [OpenStreetMap map API](https://api.openstreetmap.org/api/0.6/map.json?bbox=77.618,12.914,77.628,12.922). The included Silk-Board.geojson retains selected road types, geometry, ordered node references, selected tags and named bus stops. It excludes person metadata. The local download contains full ways, some extending beyond the box. Length calculations clip them. It has 292 road ways and 20 named stop nodes, including repeated names. A stop is an optional cue. Never infer that a reported incident is at a stop.
+**Local extract.** 15 December 2026 IST. [OpenStreetMap map API](https://api.openstreetmap.org/api/0.6/map.json?bbox=77.618,12.914,77.628,12.922). The included Silk_Board.geojson retains selected road types, geometry, ordered node references, selected tags and named bus stops. It excludes person metadata. The local download contains full ways, some extending beyond the box. Length calculations clip them. It has 292 road ways and 20 named stop nodes, including repeated names. A stop is an optional cue. Never infer that a reported incident is at a stop.
 
 **Local crossing logic.** Within the box, take unordered road-way pairs with at least one bridge=yes, different effective layer values and no shared node. Keep line crossings. Missing layer defaults to zero. One way pair may contribute more than one intersection. The 45 crossing records occupy 44 distinct DIGIPIN cells. Three records use explicit nonzero tags on both roads. The remaining 42 depend on a ground assumption and could include errors. Missing links, incorrect elevation tags, access restrictions, construction and near-overlaps require manual validation. These are map observations, never crash or dispatch counts.
 
@@ -18,5 +18,5 @@
 
 The map data and derived databases are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), licensed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Retain attribution and share the derived databases accordingly. The geographic tables and scripts support independent verification.
 
-1. In a separate working copy of research use Python 3.14 with numpy, shapely 2.2 and osmium 4.4. Running verify.py regenerates Crossings.csv and Sensitivity.csv from the two bundled geographic files. Local-audit.py regenerates local-results.json.
-2. See [Methods](Methods.md) for the simulation protocol and [Sources](Sources.md) for every source behind the deck.
+1. In a separate working copy of research use Python 3.14 with numpy, shapely 2.2 and osmium 4.4. Running Verify.py regenerates Crossings.csv and Sensitivity.csv from the two bundled geographic files. Silk_Board_Audit.py regenerates Silk_Board_Results.json.
+2. See [Methods](Test_Methods.md) for the simulation protocol and [Sources](Sources.md) for every source behind the deck.

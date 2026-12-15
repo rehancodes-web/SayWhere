@@ -24,4 +24,4 @@ Get-ChildItem signs/*.png | Sort-Object Name | ForEach-Object {
  [pscustomobject]@{id=$_.BaseName;raw=$res.Text;ms=[math]::Round($timer.Elapsed.TotalMilliseconds,2)}
  $bmp.Dispose()
  $stream.Dispose()
-} | Export-Csv -NoTypeInformation -Encoding UTF8 readings.csv
+} | Export-Csv -NoTypeInformation -Encoding UTF8 Sign_Readings.csv
