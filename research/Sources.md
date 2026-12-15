@@ -1,64 +1,46 @@
-# Sources by slide reference
+# Sources for the Round 1 deck
 
-- A  [MoRTH • Road Accidents in India 2024, table 6.2](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=120)
-- B  [Madras Christian College • Tamil Nadu 108 study, §5.2](https://hss.iitm.ac.in/ctap/wp-content/uploads/2023/01/108-Final-Report.pdf#page=87)
-- C  [India Post • DIGIPIN technical document](https://www.indiapost.gov.in/documents/offerings/intiatives/DIGIPIN_Technical_document.pdf)
-- D  [© OpenStreetMap contributors • ODbL 1.0](https://www.openstreetmap.org/copyright)
-- E  [SayWhere • 45 crossing records](https://github.com/rehancodes-web/SayWhere/blob/main/research/Crossings.csv)
-- F  [SayWhere • map sensitivity test](https://github.com/rehancodes-web/SayWhere/blob/main/research/Bench/redteam.csv)
-- G  [SayWhere • second questions](https://github.com/rehancodes-web/SayWhere/blob/main/research/Bench/second-questions.csv)
-- H  [SayWhere • desktop sign test](https://github.com/rehancodes-web/SayWhere/blob/main/research/Bench/challenge-graded.csv)
-- I  [Android • position sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_position)
-- J  [ML Kit • on-device text recognition](https://developers.google.com/ml-kit/vision/text-recognition/v2/android)
-- K  [Home Affairs • ERSS 112](https://www.mha.gov.in/emergency-response-support-system-erss)
-- L  [Android • Emergency Location Service](https://www.android.com/safety/emergency-help/emergency-location-service/how-it-works/)
-- M  [Google Routes • flyover information](https://developers.google.com/maps/documentation/routes/flyover-narrow)
-- N  [SayWhere • 32 problem and solution pairs](https://github.com/rehancodes-web/SayWhere/blob/main/research/Branches.md)
-- O  [SayWhere • pilot design](https://github.com/rehancodes-web/SayWhere/blob/main/research/Pilot.md)
-- P  [SayWhere • methods and limitations](https://github.com/rehancodes-web/SayWhere/blob/main/research/Methods.md)
-- Q  [Android • dialer intent (ACTION_DIAL)](https://developer.android.com/reference/android/content/Intent#ACTION_DIAL)
-- R  [Cup • Round 1 criteria](https://iqoobuilderscup.reskilll.com/)
-- S  [SayWhere • pointing error model](https://github.com/rehancodes-web/SayWhere/blob/main/research/Sensitivity.csv)
-- T  [SayWhere • mapped crossing clusters](https://github.com/rehancodes-web/SayWhere/blob/main/research/Bengaluru-Stacked-Roads.geojson)
-- U  [what3words • choosing another square](https://support.what3words.com/en/articles/1522114)
-- V  [Prior work • US20200413217A1](https://patents.google.com/patent/US20200413217A1/en)
-- W  [Deccan Herald • Karnataka 108 fills in the caller's location](https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Freal-time-tracking-gives-ambulance-services-faster-route-4016052)
-- X  [ML Kit • supported scripts (no Kannada)](https://developers.google.com/ml-kit/vision/text-recognition/v2/languages)
-- Y  [Amazon India • road safety workshops for 80,000 delivery associates](https://press.aboutamazon.com/in/news/operations/2026/3/amazon-india-rolls-out-road-safety-training-workshops-for-80-000-delivery-associates-and-truck-drivers)
-- Z  [PIB • Good Samaritan rules under MV Act s.134A](https://pib.gov.in/PressReleasePage.aspx?PRID=1660551)
+Every figure in [SayWhere.pptx](../SayWhere.pptx), by slide. Checked 15 December 2026.
 
-## Other references in the speaker notes
+## Slide 2 • Which road is the crash on?
+- [© OpenStreetMap contributors • ODbL 1.0](https://www.openstreetmap.org/copyright): Silk Board Flyover (way 40696221) and Outer Ring Road (way 27555707)
+- [India Post • DIGIPIN technical document](https://www.indiapost.gov.in/documents/offerings/intiatives/DIGIPIN_Technical_document.pdf): both roads give 4P3-JM5-6MP8
+- [SayWhere • 45 crossing records](Crossings.csv) and [geographic methods](Geography.md)
 
-- [Home Affairs • SHOUT launch, 29 Nov 2018](https://www.mha.gov.in/sites/default/files/PressReleaseHP_ERSS_Launch_29112018.pdf)
-- [ThePrint • Karnataka ambulance command centre](https://theprint.in/india/karnataka-launches-centralised-command-and-control-centre-for-emergency-ambulance-services/2941051/)
-- [Rajmargyatra • app listing](https://apps.apple.com/in/app/rajmargyatra/id6449488412)
-- [Storyboard18 • Zomato rider safety training](https://www.storyboard18.com/how-it-works/with-gig-workers-strike-10-minute-delivery-rule-scrapped-zomato-rolls-out-safety-training-for-its-riders-87620.htm)
-- [ML Kit • terms, including usage data](https://developers.google.com/ml-kit/terms)
-- [AZB Partners • DPDP Rules phased dates](https://www.azbpartners.com/bank/indias-digital-personal-data-protection-act-phased-rollout-and-key-compliance-milestones/)
-
-## Problem-tree evidence (checked 15 December 2026)
-
-Figures on slides 3 and 15–19 and in the evidence column of [Branches](Branches.md). Older survey figures are dated wherever they are used.
-
+## Slide 4 • How big is the problem?
 - [MoRTH • Road Accidents in India 2024, para 1.3: 1,77,175 killed](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=34)
-- [MoRTH 2024, table 1.5: rear-end crashes 21.1% of deaths](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=39)
-- [MoRTH 2024: 2,385 pothole deaths](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=67)
-- [MoRTH 2024, table 3.3: 54,122 killed without a helmet](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=79)
 - [MoRTH 2024, table 4.4: two-wheeler riders 46.2% of deaths](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=98)
-- [Rajya Sabha, 12 Mar 2025: 13,795 black spots, 5,036 with long-term fixes](https://rsdebate.nic.in/bitstream/123456789/757577/1/PQ_267_12032025_U1538_p385_p386.pdf)
-- [SaveLIFE Foundation • 2018 national study on the Good Samaritan law](https://savelifefoundation.org/wp-content/uploads/2018/11/NATIONAL-STUDY-ON-IMPACT-OF-GOOD-SAMARITAN-LAW.pdf)
-- [Autocar Pro • SaveLIFE truck driver study, 2020](https://www.autocarpro.in/news-national/most-truck-drivers-in-india-are-sleep-deprived-compromise-road-safety-savelifeshardhitting-report-55710)
-- [MoRTH • draft GSR 184(E), March 2025](https://morth.gov.in/sites/default/files/notifications_document/GSR%20184(E)%20dated%20the%2020th%20March%202025.pdf)
-- [Deccan Herald • 1.46 lakh cases against delivery riders in Bengaluru](https://www.deccanherald.com/india/karnataka/bengaluru/traffic-violations-by-delivery-agents-soar-in-bengaluru-146-lakh-cases-between-2023-2025-3808044)
-- [Deccan Herald • AI signals skipping amber](https://www.deccanherald.com/india/karnataka/bengaluru/city-s-ai-traffic-signals-cut-out-amber-push-riders-into-red-alert-3718264)
-- [Indian Pediatrics, June 2023 • bleeding control](https://indianpediatrics.net/june2023/443.pdf)
-- [Scroll • Koppal, 2017](https://scroll.in/latest/828337/scroll_in)
-- [Free Press Journal • Bhopal victim identified three days later](https://www.freepressjournal.in/bhopal/bhopal-news-body-of-accident-victim-identified-3-days-later-kin-allege-police-negligence-as-family-informed-72-hours-after-october-19-mishap)
-- [MoRTH • Rah-Veer scheme guidelines](https://morth.nic.in/sites/default/files/Scheme-Guidelines-on-RahVeer.pdf)
-- [Cureus, Feb 2025 • golden-hour arrival at one Maharashtra hospital](https://assets.cureus.com/uploads/original_article/pdf/336199/20250209-885723-2s0rma.pdf)
-- [Journal of Education and Health Promotion, 2021 • Puducherry golden-hour study](https://jehp.mui.ac.ir/article_28881.html)
-- [JFMPC 2024 • ambulance reachability on national highways](https://rcastoragev2.blob.core.windows.net/62fd2fae694ee7d91536490d9cd1e2db/JFMPC-13-704.PMC11006034.pdf)
-- [Deccan Herald opinion • NIMHANS neurotrauma referral study](https://deccanherald.com/opinion/the-race-against-time-fixing-the-lag-in-neurotrauma-care-4093747)
-- [PIB, Feb 2026 • PM RAHAT cashless treatment](https://pib.gov.in/PressReleasePage.aspx?PRID=2228172)
+- [MoRTH 2024, table 6.2: Bengaluru, 894 killed in 4,769 crashes](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=120)
+- [Deccan Herald • 1.46 lakh cases against delivery riders in Bengaluru, 2023–25](https://www.deccanherald.com/india/karnataka/bengaluru/traffic-violations-by-delivery-agents-soar-in-bengaluru-146-lakh-cases-between-2023-2025-3808044)
+- [Madras Christian College for TNHSRP • Tamil Nadu 108 study, §5.2](https://hss.iitm.ac.in/ctap/wp-content/uploads/2023/01/108-Final-Report.pdf#page=87)
 
-Not used because they could not be confirmed: 1,84,769 deaths in 2025 (press only, conflicts with Parliament answers), “73% of riders who died had no helmet” (a misreading of the 72.9% driver share), “only 2% of first responders trained” and “59% of trauma deaths were referred on”.
+## Slide 5 • Why now?
+- [Deccan Herald • Karnataka 108 fills in the caller's location](https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Freal-time-tracking-gives-ambulance-services-faster-route-4016052)
+- [Android • Emergency Location Service](https://www.android.com/safety/emergency-help/emergency-location-service/how-it-works/)
+- [Home Affairs • ERSS 112](https://www.mha.gov.in/emergency-response-support-system-erss)
+- [India Post • DIGIPIN technical document](https://www.indiapost.gov.in/documents/offerings/intiatives/DIGIPIN_Technical_document.pdf)
+
+## Slide 6 • How does a witness use it?
+- [Android • dialer intent (ACTION_DIAL)](https://developer.android.com/reference/android/content/Intent#ACTION_DIAL): opens the dialer, never calls by itself
+
+## Slide 7 • What's new?
+- [SayWhere • second questions, 124 vs 45](Bench/second-questions.csv), [source data](Bench/redteam.csv) and [script](Bench/redteam.py)
+- [SayWhere • position-shift tests](Bench/offset-tests.csv) and [what the numbers mean](Methods.md)
+
+## Slide 8 • Why does this need a phone?
+- [Android • position sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_position)
+- [ML Kit • on-device text recognition](https://developers.google.com/ml-kit/vision/text-recognition/v2/android) and [supported scripts (no Kannada)](https://developers.google.com/ml-kit/vision/text-recognition/v2/languages)
+- [ML Kit • terms, including usage data](https://developers.google.com/ml-kit/terms): why the demo runs in airplane mode
+- [SayWhere • desktop sign test](Bench/challenge-graded.csv) and [first batch](Bench/graded.csv)
+
+## Slide 9 • Doesn't something already do this?
+- [what3words • choosing another square](https://support.what3words.com/en/articles/1522114)
+- [Android • Emergency Location Service](https://www.android.com/safety/emergency-help/emergency-location-service/how-it-works/)
+- [Google Routes • flyover information](https://developers.google.com/maps/documentation/routes/flyover-narrow)
+
+## Slides 10 and 11 • Build plan and pilot
+- [SayWhere • build and test plan](Build-Plan.md)
+- [SayWhere • pilot design](Pilot.md) and [scoring sheet](Pilot.csv)
+
+## Slide 3 • Criteria
+- [iQOO Builders Cup • Round 1 criteria](https://iqoobuilderscup.reskilll.com/)

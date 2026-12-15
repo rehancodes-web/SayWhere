@@ -40,20 +40,6 @@ Large tap zones, edit buttons on every read-back line, high contrast, plain lang
 
 The [pilot](Pilot.md) compares a map pin alone, a paper script and SayWhere. SayWhere earns its place only if at least two more of ten listeners pick the right road than with the pin alone, with no extra wrong details and no slower start to the mock call. Scanning stays only if it improves accuracy or read-back time without costing correctness. If every method scores at ceiling, test harder matched scenes. If the paper script does as well, report that and drop what does not help.
 
-## Final 30 hours
-
-Hours 0 to 3 install, check permissions and record a baseline. Hours 3 to 10 port and profile. Hours 10 to 16 fix the biggest observed failure. Hours 16 to 21 repeat the tests on the competition phone. Hours 21 to 25 prepare the demo and technical answers. Hours 25 to 28 rehearse, reinstall and verify the submission. The last two hours are for upload and freeze. Venue timing and mentor rounds come first, and nothing interferes with HackTracker.
-
-## 90-second video outline
-
-- 0 to 8 s. Both roads on screen. “I'm on the flyover. The crash is below me. Which road does my phone describe?”
-- 8 to 17 s. The team and what each person built, one dated local statistic and the question being tested.
-- 17 to 45 s. Uncut handset view: start the mock call in airplane mode, scan a sign, reject a wrong number, pick the road. The simulation label stays visible.
-- 45 to 58 s. Deny camera permission, use manual entry and “unknown”, and let a listener pick the road without seeing the phone.
-- 58 to 73 s. The real results table with sample size, baseline, errors, device and one failure, or “test design” if it is unfinished.
-- 73 to 83 s. The buyer, the cost per trainee once a trainer has named it, and the current commitment status.
-- 83 to 90 s. Ask for one dispatcher review and one depot pilot. Reviewed English captions, Kannada only once verified.
-
 ## Questions judges may ask
 
 - **Why would a stranger install this?** We start with riders who have already practised it in a drill. It does not depend on strangers installing it at the scene.

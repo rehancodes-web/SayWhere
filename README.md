@@ -12,7 +12,7 @@ A witness and an injured rider can be on different roads at the same horizontal 
 
 At Bengaluru’s Silk Board junction, the [flyover](https://www.openstreetmap.org/way/40696221) and [Outer Ring Road](https://www.openstreetmap.org/way/27555707) pass through one horizontal point. Both yield DIGIPIN 4P3-JM5-6MP8. The application would compare plausible roads, choose a clarifying question and leave doubtful details out of the witness’s description.
 
-![The same fictional incident with and without the proposed tool](assets/comparison.png)
+![Silk Board Flyover over Outer Ring Road](assets/junction.png)
 
 ## What the team tested
 
@@ -22,10 +22,11 @@ These are map simulations with ideal answers. The [synthetic sign tests](researc
 
 ## In the presentation
 
-- Slides 1–14 cover the main problem, one incident, phone interaction, evidence, limitations and proposed pilot.
-- Slides 15–19 connect [all 32 research questions](research/Branches.md) to possible interventions.
-- Slides 20–27 cover the experiments, future workflows, safeguards and open questions.
-- Slides 28–29 link the [four Round 1 criteria](https://iqoobuilderscup.reskilll.com/) to slides and primary evidence.
+13 slides, also as a [PDF](SayWhere.pdf). Each slide is tagged with the Round 1 criterion it answers.
+
+- Slides 1–5: the problem at Silk Board, how big it is and why it matters now.
+- Slides 6–9: how a witness uses SayWhere, what's new, why it needs a phone and how it compares.
+- Slides 10–13: the 5-day build plan, the pilot, the questions we expect and the ask.
 
 The PowerPoint includes speaker notes. The [pilot protocol](research/Pilot.md) uses fictional scenes and no live emergency calls.
 

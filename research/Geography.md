@@ -14,21 +14,9 @@
 
 **Inherited Bengaluru file.** The supplied 14 December snapshot has 186 cluster anchors and 200 long bridge sections. Its stored crossing counts sum to 1,231. Original stack2.js groups a crossing with the first existing anchor less than 150 m away. The result depends on input order and bridge segmentation. It is neither a count of distinct junctions nor a lower bound. The 186-point layer cannot direct traffic. Raw roads.json was absent, so we verified the exported counts independently but did not recreate the original extraction.
 
-## Independent paired-road comparison
-
-Using a separate Southern Zone extract, we estimate **72.4%** of mapped motorway-through-secondary line length in the Bengaluru study box has an opposite-running one-way neighbour within 30 m (1363.037 of 1882.639 km). Changing the spacing from 15 to 40 m moves the result from 58.81% to 73.23%. Including tertiary brings the 30 m estimate to 45.19%. For Silk Board alone, the same narrower class definition gives 82.01% at 30 m. This sensitivity is why the pitch focuses on a named crossing rather than a universal percentage.
-
-The original 1,501 / 1,941 km calculation lacks an exact road selection, pairing algorithm and raw data. Do not use the inherited 77% in the entry. Treat the new experiment as a separately defined measure. Each carriageway contributes its own length, so these numbers are not corridor kilometres. A one-way street alone is insufficient evidence of a physical divider.
-
-- Use WGS84 longitudes 77.46 to 77.78 and latitudes 12.83 to 13.14 for the city box. Test a second window from 77.618 to 77.628 and 12.914 to 12.922 at Silk Board. Use a local equirectangular approximation at 12.97° N. The regional scan preselects road ways with a node inside the city bounds plus 0.01° margin. A very long way with no such nodes could be missed.
-- Clip linework. Include motorway, trunk, primary and secondary. Repeat including tertiary. Exclude link classes. Count tagged one-way lines and implicit motorway directions, reversing -1. Split constituent segments into cells at most ten metres long. Weight each midpoint by its share of line length.
-- Search within 15, 25, 30 or 40 m for a distinct one-way way at least 2 m away with opposite direction within 20 degrees, matching layer, tunnel and bridge flags. Count each midpoint once. Divide paired length by all selected directed and two-way line length. Two unrelated parallel streets can match. Curves, incomplete tags or unusually wide medians can fail.
-- These are candidate locations to ask about direction. They do not indicate road access or incident probability. No claim of complete or current coverage.
-
 ## Re-run
 
 The map data and derived databases are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), licensed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Retain attribution and share the derived databases accordingly. The geographic tables and scripts support independent verification.
 
 1. In a separate working copy of research use Python 3.14 with numpy, shapely 2.2 and osmium 4.4. Running verify.py regenerates Crossings.csv and Sensitivity.csv from the two bundled geographic files. Local-audit.py regenerates local-results.json.
-2. For the regional run, obtain the [dated Southern Zone PBF](https://download.geofabrik.de/asia/india/southern-zone/southern-zone-261213.osm.pbf) via Geofabrik. Published MD5 is 937ee8313f6c5ac0c3bcc9fde95d8659. Run python audit.py southern-zone-261213.osm.pbf to regenerate city-results.json. The regional source is omitted from the handoff due to its size. Newer extracts can change values.
-3. See [Methods](Methods.md) for the simulation protocol and [Sources](Sources.md) for the slide references.
+2. See [Methods](Methods.md) for the simulation protocol and [Sources](Sources.md) for every source behind the deck.

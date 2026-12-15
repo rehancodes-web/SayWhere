@@ -2,7 +2,7 @@
 
 The presentation compares two ways of ordering questions. Neither has been tested on emergency calls. The model uses map labels as the answers, so it tests distinguishability under ideal replies. It does not test a witness's ability to identify a road, a phone's real bearing accuracy or ambulance response.
 
-## Slides 9, 10 and 20 • Up to two questions
+## Deck slide 7 • Up to two questions
 
 [Source data](Bench/redteam.csv) · [Follow-up counts](Bench/second-questions.csv) · [Reproduction script](Bench/redteam.py) · [Geography and sources](Geography.md)
 
