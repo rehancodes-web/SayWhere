@@ -35,17 +35,31 @@ Use a fresh installation with the maps already bundled. Turn on airplane mode, d
 
 The [wider search experiment](Test_Methods.md) is an optional way to flag ambiguity during the drill. Do not infer that a single map match is correct. Never use the caller’s estimated layer to fill a missing incident road.
 
+### Minimum demonstration before optional work
+
+The Android builder runs each scene with every optional feature off. The second builder uses the [practice cards](Practice_Cards.pdf) to compare the displayed sentence with the expected facts, then they swap roles. These are acceptance criteria for the future build. There are no handset results yet.
+
+| Attempt | Required behaviour | Block the demo if |
+|---|---|---|
+| X, then reverse the roads | Show Depot Road as the incident and Lake Flyover as the caller. Swap both roles. Remove the old gate and relative level until reconfirmed. | Either role or a previous landmark stays in the new report. |
+| Y, both elevated | Ask for a name or allow unknown. | “Elevated” silently becomes Market Ramp. |
+| Z, same road | Accept Station Link for both. | The app insists on two different roads. |
+| No listed road or a correction | Keep “unknown” available. Let the witness remove a detail after editing. | A missing fact is filled from a caller fix or cached guess. |
+| Interrupt, discard, restart | The next attempt starts empty. | An old field, recording or image reappears. |
+
+Use one local diagram per scene. Keep the answer key out of the question rule. No routing, live map service, model training, permissions or stored journey history are needed for these checks. Run the [three-area replay](Test_Methods.md#three-additional-bengaluru-areas) separately from the demonstration. It tests map behaviour, never the Android interface.
+
 ## Five-day plan
 
 | Day | Android and interaction | Maps and evaluation |
 |---|---|---|
 | 1 | Check available offline models. Build the inert start and manual path | Package three fictional scenes and a Silk Board extract |
-| 2 | Add separate witness and incident fields. Replay map matching | Check response templates, missing names and two elevated roads |
-| 3 | Finish editable read-back and the printed sign check | Replay synthetic approaches. Keep tracking off by default |
-| 4 | Compare entries and try local voice only if supported. Disable missing models | Test denial, cropping, decoys, process loss and accessibility |
+| 2 | Add separate witness and incident fields and local question order | Check response templates, missing names and two elevated roads |
+| 3 | Finish editable read-back. Run the five acceptance checks | Replay synthetic approaches. Keep tracking off by default |
+| 4 | Compare manual entry with printed-sign OCR. Try voice only if supported | Test denial, cropping, decoys, process loss and accessibility |
 | 5 | Rehearse the drill, caption the recording and freeze the build | Publish the device, counts, untested cases and all failures |
 
-Proposed split for team confirmation. Rehan covers Android, Hrishikesh covers maps and evaluation. Swap roles for verification. Cut live location first. If a sensor or model is unavailable, retain the manual exercise and report the missing test.
+Proposed split for team confirmation. Rehan covers Android, Hrishikesh covers maps and evaluation. Swap roles for verification. Cut live location first, then the language model. If a core check fails, reserve day four for repairs. A learned layer classifier is future research. If a sensor or model is unavailable, retain the manual exercise and report the missing test.
 
 ## The drill comes first
 
@@ -80,7 +94,9 @@ Show the fix's age and horizontal accuracy. For the prototype, warn when the fix
 
 Large tap zones, edit buttons on every read-back line, high contrast, plain language, screen reader labels and nothing that relies on colour or sound alone. Test at 200% font size, one-handed, in bright light, with audio muted, after a language change and after interruptions. A localised release needs native review and reverse translation first.
 
-## Device tests on the competition phone
+## Separate device evaluation if shortlisted
+
+Run these checks on available hardware after the core works. Reserve iQOO 16 profiling for access to that phone. Long performance sessions, a full sign benchmark and rider studies are outside the five-day minimum.
 
 - **Capability checks.** On a fresh install try no network, denied camera, denied location, an imprecise fix, a stale fix, a blank sign, an ambiguous sign, an unfamiliar valid sign, an interrupted scan, background and return, and restart. Record expected and observed state and any retained data. Stop on any external contact, any old fact in a new session or any wrong detail accepted silently.
 - **Sign recognition.** Rerun the frozen 60-sign set from the desktop test (30 clear, 15 difficult, 15 blank or unreadable) with ML Kit on the handset. Report correct out of 45 readable, false suggestions out of 15 negatives, accepted errors out of all confirmed entries and abstentions by group. Time Scan to visible result and publish p50 and p95 with the sample size. Target p95 under two seconds. Then use the 180-image challenge separately. A trainee records digits before seeing the AI result. Compare manual entry versus manual entry with the check, using disjoint, counterbalanced sign sets. Score correctly included, wrong and omitted numbers against a concealed key. Treat out-of-place signs as irrelevant regardless of legibility. Agreement alone cannot establish relevance or completeness. No real incident photography.

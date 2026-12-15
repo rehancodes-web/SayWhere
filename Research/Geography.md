@@ -14,6 +14,20 @@
 
 **Inherited Bengaluru file.** The supplied 14 December snapshot has 186 cluster anchors and 200 long bridge sections. Its stored crossing counts sum to 1,231. Original stack2.js groups a crossing with the first existing anchor less than 150 m away. The result depends on input order and bridge segmentation. It is neither a count of distinct junctions nor a lower bound. The 186-point layer cannot direct traffic. Raw roads.json was absent, so we verified the exported counts independently but did not recreate the original extraction.
 
+## Additional study areas for slides 17 and 19
+
+We selected the three largest cluster counts remaining in the supplied city file after excluding Silk Board (S26). We selected areas before replaying the rule. These anchors were chosen for density. They are not a representative sample of Bengaluru. The original cluster counts are only for selection. New shapes and a fresh crossing count come from the local OpenStreetMap extracts below.
+
+| Anchor | Selection count | Road ways in extract | Crossing pairs in inner box | Pairs relying on assumed ground |
+|---|---:|---:|---:|---:|
+| [S54, Electronic City Flyover area](https://api.openstreetmap.org/api/0.6/map.json?bbox=77.670201,12.840650,77.678201,12.848650) | 29 | 182 | 15 | 15 |
+| [S28, NICE Road area](https://api.openstreetmap.org/api/0.6/map.json?bbox=77.473149,13.051644,77.481149,13.059644) | 26 | 146 | 10 | 10 |
+| [S65, Hebbal Flyover area](https://api.openstreetmap.org/api/0.6/map.json?bbox=77.586720,13.039667,77.594720,13.047667) | 25 | 141 | 27 | 24 |
+
+The bundled [three-area extract](Tests/Transfer_Roads.geojson) contains only road geometry, node and way IDs, relevant tags and site codes from the 15 December 2026 map reads. Each box extends 0.004° either side of its anchor. Only crossings within 0.003° of each anchor on both axes are scored. The buffer reduces edge effects. We used the Silk Board crossing logic with a fixed local planar approximation. Of 52 pairs, 49 depend on the missing-layer convention. Mapped access restrictions and usable approaches were not verified. A road label in the file is not field confirmation.
+
+The [study script](Tests/Transfer.py) reads the frozen extract by default. To regenerate it in a separate copy, save the linked API responses as S54.json, S28.json and S65.json in one folder and pass that folder as the script’s sole argument. Live map edits can change the results. Keep raw API metadata out of the public repository. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
 ## Re-run
 
 The map data and derived databases are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), licensed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Retain attribution and share the derived databases accordingly. The geographic tables and scripts support independent verification.

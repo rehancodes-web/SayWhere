@@ -24,6 +24,7 @@ At Bengaluru’s Silk Board junction, [Silk Board Flyover](https://www.openstree
 
 | Question | Desk result | Design decision |
 |---|---|---|
+| [Does the question rule transfer?](Research/Test_Methods.md#three-additional-bengaluru-areas) | Across 832 additional simulated cases at an 8 m shift, ideal replies saved 20 prompts, all around Hebbal. The other two areas tied. | Test a second location and unfamiliar road names before expanding. |
 | [Can the track identify a layer?](Research/Level_Study.md) | At 8 m simulated shift and 4 m margin, 297 correct, 27 wrong and 396 unknown out of 720. | Start manually. Never use the caller’s level to assign the crash. |
 | [Could a single match still be wrong?](Research/Tests/Radius_Check.csv) | At an 18 m simulated shift, a wider check suppressed 215 wrong matches but also lost 97 correct ones. At 25 m it still left 48 errors. | Keep uncertainty visible and require confirmation. |
 | [Is adaptive order worth it?](Research/Test_Methods.md) | At 8 m shift and 10 m radius, 765 vs 844 prompts with ideal answers. When names are unknown, 891 vs 844. | Let a witness bypass names. Test the interaction against paper. |
@@ -38,7 +39,7 @@ The [23-slide presentation](SayWhere_Presentation.pdf) is the complete idea subm
 | Innovation | Slides 13–15 compare two positions, [crossing-specific questions](Research/Tests/Drill_Audit.csv) and existing location systems. |
 | Mobile relevance | Slides 10–12 and 16 show the phone workflow and [on-device design](Research/Build_Plan.md). |
 | Feasibility | Slides 11–12 and 17 separate the five-day scope from optional models and [desk tests](Research/Test_Methods.md). |
-| Real-world impact | Slides 3 and 18 describe the users and [proposed study](Research/Pilot_Plan.md) with [practice cards](Research/Practice_Cards.pdf) and a [blank score sheet](Research/Pilot_Scores.csv). |
+| Real-world impact | Slides 3, 18 and 19 describe the users and [proposed study](Research/Pilot_Plan.md) with [practice cards](Research/Practice_Cards.pdf) and a [blank score sheet](Research/Pilot_Scores.csv). The [scorer](Research/Tests/Pilot_Score.py) requires a correct road supported by what the rider said. |
 
 The [original 32 design ideas](Research/Problem_Tree.md) explain why we chose witness communication. We do not know the local rate of wrong-road reports or how this tool would affect response times.
 

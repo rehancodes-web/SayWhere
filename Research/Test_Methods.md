@@ -63,6 +63,25 @@ If whole cases independently switch between those two behaviours with probabilit
 
 See [witness level replay](Level_Study.md) for the separate question of where the phone is. Scripts regenerate tables, so preserve original files before rerunning.
 
+## Three additional Bengaluru areas
+
+[Selection and attribution](Geography.md#additional-study-areas-for-slides-17-and-19) · [Study code](Tests/Transfer.py) · [Full table](Tests/Transfer.csv) · [Frozen map](Tests/Transfer_Roads.geojson)
+
+The original question rule was developed around Silk Board. We reused its ordering and missing-label logic without retuning, via Radius_Check.py. This separate study uses the original 10 m search only. It does not apply the 20 m suppression experiment. Run `python Tests/Transfer.py` from Research with Python 3.14 and Shapely 2.2. The script needs no network.
+
+The 52 new crossing pairs yield 832 trials per setting (52 × 2 targets × 8 directions). Each row below reuses the same targets. Counts are correlated. Both methods reached identical final counts in each row. Only the order and number of valid prompts can differ.
+
+| 8 m shift, ideal answers | Trials | First exact, fixed / adaptive | Final exact / wrong / unresolved | Prompts, fixed / adaptive |
+|---|---:|---:|---:|---:|
+| S54 | 240 | 124 / 124 | 149 / 0 / 91 | 268 / 268 |
+| S28 | 160 | 92 / 92 | 92 / 0 / 68 | 172 / 172 |
+| S65, Hebbal | 432 | 171 / 184 | 200 / 0 / 232 | 500 / 480 |
+| All three | 832 | 387 / 400 | 441 / 0 / 391 | 940 / 920 |
+
+The 20-prompt reduction across these three areas came entirely from Hebbal. When every name was unknown, Hebbal changed from 500 to 510 prompts and the other two areas still tied. The 18 m stress test with ideal replies gave both methods 136 exact, 295 wrong and 401 unresolved. At 8 m the crossing is within the 10 m circle by construction. No method may rely on the apparent zero error count.
+
+A prompt count cannot establish a time saving, learning benefit or service outcome. Keep name skipping and manual confirmation. Compare a Hebbal-inspired exercise with one from an area where prompts tied before assuming that the benefits of a location-specific exercise generalise. The three fictional pilot cards remain a separate controlled comparison.
+
 ## Development history • One question only
 
 The remaining sections show the earlier, single-question experiments and the sign test. The 414 and 338 results below precede the follow-up in the presentation. They answer a different question from the 433 final matches.
