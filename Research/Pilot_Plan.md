@@ -4,31 +4,35 @@
 
 Use ten consenting adults as witnesses. Assign a fresh listener to each witness. Rotate three fictional scenes across the three methods in [Pilot_Scores.csv](Pilot_Scores.csv). Keep the listener blind to the method, source diagram and correct answer. Do not use real emergency numbers, personal information, traffic exposure or patient images. All simulated call controls are inert, and the app opens on "Training simulation. No one will be contacted."
 
-## Conditions
+## Materials and masking
 
-A. Map pin only: the listener gets the caller's pin and the witness's own words.
-B. Paper script: the witness reads a fixed level-then-name script with the same map.
-C. SayWhere: adaptive order, followed by the other question when useful.
+Print [the practice cards](Practice_Cards.pdf) single-sided. Give the witness only their current scene. Keep the diagram identical across methods. Cut page 5 into three slips. A listener gets the relevant slip plus the caller pin (the caller road from the facilitator table) every time, never the answer key. Use a partition so the listener cannot see the method. Do not record names, speech or video. Assign one listener per witness across three runs and withhold feedback until the end. Record any disclosure of the method.
 
-Level-first versus adaptive order stays a desk comparison (see Methods). Ten people cannot separate two orders that isolate the same 433 cases in simulation.
+- A. **Pin only**. The witness explains the scene unaided. No printed prompts.
+- B. **Paper**. Add page 4, a fixed level-then-name script and a sentence with blanks.
+- C. **SayWhere**. Add the proposed adaptive prompts and editable sentence from the same information. Keep scanning and live sensor suggestions off. Run only after the drill is built. A facilitator reading from a card cannot count as an app result.
 
-Do not introduce sign recognition into just one condition. Evaluate it separately using the same prompts with and without a suggested reading. The witness must independently verify the sign belongs to the incident and the full number is visible. Omit any uncertain detail.
+All three start with the same inert contact control. Reveal the diagram, start the timer, and record the first press. Then ask for the initial description. Record the listener's first choice before allowing any clarifying questions. The witness may end the task at any time.
 
-## Fictional examples for the facilitator
+## Facilitator key
 
-| Scene | Caller | Incident | Optional landmark |
-|---|---|---|---|
-| X | Lake Flyover | Depot Road underneath | Gate 4 |
-| Y | Garden Flyover | Market Ramp above it | Pillar 7 |
-| Z | Station Link | River Road underneath | Exit 2 |
+| Scene | Caller | Incident | Other choice | Landmark |
+|---|---|---|---|---|
+| X | Lake Flyover | Depot Road below | Lake Service Road | Gate 4 |
+| Y | Garden Flyover | Market Ramp above | Canal Road | Pillar 7 |
+| Z | Station Link | Station Link as well | River Road or Park Road | Exit 2 |
 
-Prepare the same diagram for all methods within a scene. Include both roads and the caller position. Give the listener only the two road names and an unknown option. Keep direction unspecified. Do not reveal results until all three runs finish.
+Scene Y forces a distinction between two elevated roads. Z prevents the shortcut of always picking a different road. For the mapping rule, group ground roads together and both elevated layers together. Give “unknown” the same prominence in each arm. The exercise tests the entire workflow. It cannot identify the effect of question order alone.
 
-## Measurements and decisions
+## Scoring before any data collection
 
-Record first road choice before clarification, unconfirmed details asserted as fact, number of tool prompts and extra listener questions. Time from reveal to simulated contact and to completed description. Report all wrong, unknown and incomplete cases. Check individual delays alongside medians. A wrong answer must not be credited because the listener guessed the intended road.
+Use the [30 blank rows](Pilot_Scores.csv) in assigned order. Each witness gets each method and each scene once. Include all six possible method orders. Each method appears three or four times in each position and each scene. No real calls or participants have been used.
 
-Stop for any actual outgoing contact, forced action before calling or unconfirmed detail automatically treated as certain. Prefer the paper method if it works equally well. Ten people support usability learning only. Field use would require dispatcher review, tested accessibility, verified road data, independent privacy assessment and evaluation with the relevant service operators.
+- Log times in seconds since scene reveal. Count the first choice as correct only if it matches the key and the initial report describes that road unambiguously. Record correct, wrong, unknown or incomplete. Retain stopped attempts in the denominator. Count each asserted false or unsupported detail separately, including invented directions.
+- Record tool prompts, listener follow-ups and reason for a stop. Report counts by scene, the paired wins and losses per witness, median start and completion times plus individual delays. Never fill a missing time with zero.
+- Advance only if SayWhere produces at least two more correct initial reports out of ten than paper, no additional wrong details, no later median mock contact, and no safety stop. Report the pin comparison too. Treat any missing safety timing as inconclusive. Review individual delays before continuing. If paper ties or wins, keep paper. These are team design criteria. Ten pairs cannot establish a population effect.
+- Stop for any outgoing action, required task before mock contact, or unconfirmed detail inserted as fact. A follow-up with unfamiliar roads and another with no tool after two weeks should test familiarity and recall separately.
+- Evaluate the camera in a separate, counterbalanced sign exercise under the [build plan](Build_Plan.md). Avoid changing multiple features during the primary trial.
 
 ## Proposed adoption
 

@@ -1,5 +1,5 @@
-shift m,radius m,level first twice,adaptive twice
-8,10,124,45
-18,10,28,22
-18,20,272,200
-18,30,399,376
+shift m,radius m,level first twice,adaptive twice,level first prompts,adaptive prompts
+8,10,124,45,844,765
+18,10,28,22,412,406
+18,20,272,200,992,920
+18,30,399,376,1119,1096

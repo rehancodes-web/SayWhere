@@ -2,7 +2,7 @@
 
 The presentation compares two ways of ordering questions. Neither has been tested on emergency calls. The model uses map labels as the answers, so it tests distinguishability under ideal replies. It does not test a witness's ability to identify a road, a phone's real bearing accuracy or ambulance response.
 
-## Deck slide 7 • Up to two questions
+## Deck slides 9, 19 and 20 • Up to two questions
 
 [Source data](Tests/Red_Team_Results.csv) · [Follow-up counts](Tests/Second_Questions.csv) · [Reproduction script](Tests/Red_Team.py) · [Geography and sources](Geography.md)
 
@@ -19,7 +19,17 @@ The level-first rule checks bridge status, then name when useful. The adaptive r
 
 At the 8 m shift, 124 minus 45 gives 79 fewer cases requiring a second question. No timing was measured. At 18 m with a 10 m search, 454 cases exclude the target entirely. A wrong singleton is possible in both strategies. At 20 m or 30 m the target is inside by construction. The assumptions favour good labels. Rerunning on the same city is not independent validation.
 
-To replicate, use a separate copy with Python 3.14 and Shapely 2.2. Run python Red_Team.py from Research/Tests. Rows both and follow are the level-first and adaptive two-step strategies. The last four console lines begin with shift, radius and the two follow-up counts, transcribed to Second_Questions.csv. Scripts regenerate tables, so preserve original files before rerunning.
+To replicate, use a separate copy with Python 3.14 and Shapely 2.2. Run python Red_Team.py from Research/Tests. Rows both and follow are the level-first and adaptive two-step strategies. The script now writes follow-up and total prompt counts to Second_Questions.csv. A prompt counts if it offers a valid split, even when the answer is unknown. No available split means no prompt. For example, a name can be the only question offered. Do not assume that every case has a first question.
+
+## How much does road-name knowledge matter?
+
+In the 8 m shift and 10 m search, ideal answers save 79 prompts out of 844 (9.36% overall). The often larger-looking 79/124 figure concerns second questions alone. It cannot be applied to time or accuracy. Both rules finish with the same 433 correct targets.
+
+In a second replay the witness always answers “unknown” to a name and still supplies the mapped level when asked. Adaptive order then uses 891 prompts versus 844 for fixed order. Both end with 338 exact, zero wrong and 382 unresolved. The [full results](Tests/Unknown_Names.csv) show higher prompt counts for adaptive order in all four such conditions.
+
+If whole cases independently switch between those two behaviours with probability p of withholding the name, expected savings per 720 cases are 79 − 126p. They disappear near 63% in that simple mixture. Real name knowledge may depend on the exact road, so this is a sensitivity calculation. No proportion of real callers is inferred. The proposed opt-out for unfamiliar roads needs a separate test that counts its own interaction cost.
+
+See [witness level replay](Level_Study.md) for the separate question of where the phone is. Scripts regenerate tables, so preserve original files before rerunning.
 
 ## Development history • One question only
 

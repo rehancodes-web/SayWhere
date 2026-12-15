@@ -1,0 +1,9 @@
+shift m,radius m,order,correct,wrong,unresolved,prompts
+8,10,level first,338,0,382,844
+8,10,adaptive,338,0,382,891
+18,10,level first,128,208,384,412
+18,10,adaptive,128,208,384,423
+18,20,level first,167,0,553,992
+18,20,adaptive,167,0,553,1014
+18,30,level first,68,0,652,1119
+18,30,adaptive,68,0,652,1124

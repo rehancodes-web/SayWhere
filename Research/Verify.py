@@ -1,4 +1,4 @@
-"""Offline map audit, no field or app results. Run from Evidence with Python 3.14, Shapely 2.2."""
+"""Offline map audit, no field or app results. Run from Research with Python 3.14, Shapely 2.2."""
 import json,csv,itertools,math
 from pathlib import Path
 from shapely.geometry import shape,Point,box

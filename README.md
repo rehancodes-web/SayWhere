@@ -1,53 +1,40 @@
 # SayWhere
 
-> “I’m on the flyover. The crash is below me.”
+**“I’m on the flyover. The crash is below me.”**
 
-Team Code Larpers (Rehan Nadaf and Hrishikesh), iQOO Builders Cup India Edition, Open Innovation track.
+[**Open the Round 1 PDF**](SayWhere_Presentation.pdf) · [Download the editable PowerPoint with speaker notes](https://github.com/rehancodes-web/SayWhere/raw/refs/heads/main/SayWhere_Presentation.pptx) · [Sources by slide](Research/Sources.md)
 
-Every emergency location in India is a flat dot on a map, so a witness on a flyover and an injured rider on the road below can share the same point. SayWhere is a proposed Android tool that works out which level of road the phone is on from its own sensors (path history, and air pressure where the phone has a barometer), then helps the witness tell the call-taker which road the crash is on. **Call 112 first. Never wait for a scan or a location fix.** The first build is a training drill that contacts no one.
+Team Code Larpers · Rehan Nadaf and Hrishikesh · iQOO Builders Cup India · Open Innovation
 
-**[Download the presentation](https://github.com/rehancodes-web/SayWhere/raw/refs/heads/main/SayWhere_Presentation.pptx)** · [PDF](SayWhere_Presentation.pdf) · [Sources](Research/Sources.md) · [Test methods](Research/Test_Methods.md) · [Build plan](Research/Build_Plan.md)
+SayWhere is a proposed Android training drill for riders who witness a crash at a stacked junction. The rider marks two places, checks the road and practises a short sentence a listener can act on. The phone chooses which question to ask first. Its camera can independently read a printed landmark so the rider can catch a mismatch before repeating a number.
 
-![SayWhere at Silk Board](Images/Cover.png)
+**In a real emergency, call 112 first and follow the operator.** The proposed drill contacts nobody. This submission contains screen concepts and desk research. No Android build, dispatcher integration or user-study result is claimed.
 
-## The idea in one crossing
+![SayWhere concept screen](Images/Cover.png)
 
-At Bengaluru’s Silk Board junction, the [flyover](https://www.openstreetmap.org/way/40696221) and [Outer Ring Road](https://www.openstreetmap.org/way/27555707) pass through one horizontal point. Both give DIGIPIN 4P3-JM5-6MP8. The app compares the possible roads, asks one question when it isn't sure and leaves doubtful details out of what the witness reads out.
+## One point, two roads
 
-![Silk Board Flyover over Outer Ring Road](Images/Silk_Board_Map.png)
+At Bengaluru’s Silk Board junction, [Silk Board Flyover](https://www.openstreetmap.org/way/40696221) and [Outer Ring Road](https://www.openstreetmap.org/way/27555707) share DIGIPIN 4P3-JM5-6MP8 at their mapped crossing. Even the caller’s exact altitude would leave the incident road uncertain.
 
-![The same crash reported with and without SayWhere](Images/With_And_Without_SayWhere.png)
+![Same fictional incident, compared scene by scene](Images/With_And_Without_SayWhere.png)
 
-## What we tested
+## What the evidence changed
 
-In 720 simulated cases with an 8 m shift and a 10 m search radius, both question orders found the right map segment 433 times. The adaptive order needed a second question in 45 cases, against 124 for asking the level first. With an 18 m shift and the same radius, both gave 215 wrong single matches, which is why every suggestion stays editable and nothing unconfirmed goes in.
+| Question | Desk result | Design decision |
+|---|---|---|
+| [Can the track identify a layer?](Research/Level_Study.md) | At 8 m simulated shift and 4 m margin, 297 correct, 27 wrong and 396 unknown out of 720. | Start manually. Never use the caller’s level to assign the crash. |
+| [Is adaptive order worth it?](Research/Test_Methods.md) | At 8 m shift and 10 m radius, 765 vs 844 prompts with ideal answers. When names are unknown, 891 vs 844. | Let a witness bypass names. Test the interaction against paper. |
+| [Can AI verify a sign?](Research/Tests/Hard_Sign_Graded.csv) | Windows OCR accepted all 15 cropped labels as plausible fragments. | Compare a separate entry with the scan and omit disputed details. |
 
-These are map simulations with ideal answers. The [sign tests](Research/Tests/Hard_Sign_Graded.csv) ran on Windows. We don't claim Android field accuracy, any emergency integration, faster response times or lives saved.
+## Read the pitch
 
-Silk Board is not the only spot. The map below shows the other spots across Bengaluru that our [city-wide audit](Research/City_Audit.py) of the mapped roads flagged.
+Slides 1–13 form the live pitch. Slides 14–24 cover prior work, 20 failure modes, the map audit, sensitivity tests, AI, adoption, the original solution map and source links. The PowerPoint and PDF contain the same slides.
 
-![Stacked and paired road spots across Bengaluru](Images/Bengaluru_Stacked_Spots.png)
+- **Innovation** · Slides 5, 9, 14 and 20 compare the two-location report, question order and alternatives.
+- **Mobile relevance** · Slides 6–8, 10 and 21 show the manual path, optional foreground track and on-device sign check.
+- **Feasibility** · Slides 8–11 and 19 accompany the [five-day plan](Research/Build_Plan.md) and [reproducible tests](Research/Tests/).
+- **Real-world impact** · Slides 3, 12 and 22 lead to the [pilot protocol](Research/Pilot_Plan.md), [printable practice cards](Research/Practice_Cards.pdf) and [blank score sheet](Research/Pilot_Scores.csv).
 
-## In the presentation
+The [original 32 design ideas](Research/Problem_Tree.md) explain why we chose witness communication. We do not know the local rate of wrong-road reports or how this tool would affect response times.
 
-23 slides with speaker notes, also as a [PDF](SayWhere_Presentation.pdf).
-
-- Slides 1–5: the hook, the problem at Silk Board, how big it is, the problem statement and the problem graph (20 small problems, which are partly solved and which aren't solved at all).
-- Slides 6–9: our solution, how it fixes each small problem and where each judging criterion is answered.
-- Slides 10–18: how a witness uses it, where the AI is, the tech stack, then innovation, what already exists, why now, mobile relevance, feasibility and impact.
-- Slides 19–23: who pays and the roadmap, questions we expect, the team, the ask and sources.
-
-The [pilot plan](Research/Pilot_Plan.md) uses fictional scenes and no live emergency calls.
-
-## What's in here
-
-- `SayWhere_Presentation.pptx` and `.pdf`: the Round 1 deck.
-- `Images/`: the cover, the Silk Board map, the with and without comparison and the Bengaluru spots map.
-- `Research/Problem_Tree.md`: the full 32-problem road-crash tree. SayWhere is problem 17.
-- `Research/Sources.md`: every source and figure behind the deck.
-- `Research/Test_Methods.md`, `Research/Geography.md`: how the tests and the map work were done.
-- `Research/Build_Plan.md`, `Research/Pilot_Plan.md`, `Research/Pilot_Scores.csv`: the 5-day build and the pilot.
-- `Research/Tests/`: the map, GPS offset, red team and sign tests, with their scripts and results.
-- `Research/*.geojson`, `Crossings.csv`, `Sensitivity.csv`, the audit scripts and results: the map data the tests run on.
-
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), licensed under ODbL 1.0. See [Geography](Research/Geography.md) for extract dates, boundaries and assumptions.
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. See the [geographic audit](Research/Geography.md) for coverage and assumptions.
