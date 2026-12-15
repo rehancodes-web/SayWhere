@@ -21,6 +21,32 @@ At the 8 m shift, 124 minus 45 gives 79 fewer cases requiring a second question.
 
 To replicate, use a separate copy with Python 3.14 and Shapely 2.2. Run python Red_Team.py from Research/Tests. Rows both and follow are the level-first and adaptive two-step strategies. The script now writes follow-up and total prompt counts to Second_Questions.csv. A prompt counts if it offers a valid split, even when the answer is unknown. No available split means no prompt. For example, a name can be the only question offered. Do not assume that every case has a first question.
 
+## If the witness can answer only once
+
+At the 8 m shift and 10 m search radius, the [first-answer rows](Tests/Red_Team_Results.csv) labelled adaptive and level isolated 414 and 338 correct way IDs respectively. This is 76 additional exact matches in the simulation. The final counts after up to two prompts are the same for both orders. An ideal map label may be hard for a person to know. Never present this as a gain in dispatch accuracy.
+
+## Can a false match be flagged without asking again?
+
+[Run the experiment](Tests/Radius_Check.py) · [Full results](Tests/Radius_Check.csv)
+
+A pin just outside a search area can leave exactly one wrong road inside it. When the 10 m rule leaves one way, apply only the replies already obtained to the ways within 20 m. If another way remains plausible, withhold the suggestion. A missing map attribute keeps the alternative in play. The second check cannot add a suggestion or ask for a new answer.
+
+| Shift and assumed replies | Original exact / wrong / open | After check, exact / wrong / open | Prompts in either case |
+|---|---|---|---:|
+| 8 m, ideal | 433 / 0 / 287 | 192 / 0 / 528 | 765 |
+| 18 m, ideal | 157 / 215 / 348 | 60 / 0 / 660 | 406 |
+| 25 m, ideal | 97 / 281 / 342 | 46 / 48 / 626 | 321 |
+| 18 m, all names unknown | 128 / 208 / 384 | 46 / 0 / 674 | 423 |
+| 18 m, level always reversed when asked | 69 / 291 / 360 | 12 / 55 / 653 | 406 |
+
+Each row reuses 45 mapped crossings, two target ways and eight offset directions. The script checks that the 8 m and 18 m baselines agree with the earlier experiment. In the reversed-level stress condition the simulation flips a known bridge or ground reply whenever asked. A missing level remains unknown. These scenarios do not estimate the frequency of witness errors.
+
+The 20 m window includes the intended crossing by construction at 8 m and 18 m. With ideal answers the target survives that check, which explains the zero wrong results. At 18 m this costs 97 correct suggestions. Outside the larger window, even ideal replies left 48 errors. When a witness reverses the level, wrong matches can persist even inside the window.
+
+**Design decision.** Treat this as a warning experiment. A wider search with fresh questions is a different strategy. At 18 m, starting at 20 m isolated 301 correct ways with 920 prompts, compared with 60 retained ways and 406 prompts for the second check. If the witness can give another detail, invite clarification. Otherwise let the witness describe the road manually or say unknown. Neither radius is a production setting. Always require confirmation.
+
+To reproduce, run `python Tests/Radius_Check.py` from Research with Python 3.14 and Shapely 2.2. It writes only its own summary. It uses the bundled OpenStreetMap data described in [Geography](Geography.md). This is a deterministic desk exercise. No handset measurements or human trials were used.
+
 ## Which detail could distinguish two roads?
 
 [Pair audit](Tests/Drill_Audit.csv) · [Reproduce with Python 3.10 or later](Tests/Drill_Audit.py)

@@ -7,11 +7,11 @@ The problem graph and screens are original design proposals. Figures below descr
 | Slides | Claim and source |
 |---|---|
 | 1–2 | [Silk Board crossing 1](Crossings.csv), [method and DIGIPIN](Geography.md), keys C, D, E and K. The call is fictional. |
-| 3–4 | [MoRTH table 4.4](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=98) and table 6.2 in A. Study B, table 5.7, response 5 discusses absent callers. None of these sources estimates the local frequency of wrong-road calls. |
+| 3–4 | [MoRTH table 4.4](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=98) and table 6.2 in A. Study B, table 5.7, response 5 discusses absent callers. [Slovenian medical call data](https://pmc.ncbi.nlm.nih.gov/articles/PMC11415876/) supply the 9.3% figure. None of these sources estimates the local frequency of wrong-road calls. |
 | 5–8 | [Original problem tree](Problem_Tree.md), [design responses](Build_Plan.md), [sign failures](Test_Methods.md), [Google crash detection](https://support.google.com/pixelphone/answer/7055029), I–N. Red indicates team priorities. |
 | 9–10 | Official scoring R, [practice protocol](Pilot_Plan.md), [112](https://www.mha.gov.in/emergency-response-support-system-erss). Mock controls are inert. |
 | 11–12 | [Device design and technical documentation](Build_Plan.md), F–J. Only map and Windows OCR results are measured. |
-| 13 | [45 two-road examples](Tests/Drill_Audit.csv), [script](Tests/Drill_Audit.py), [two-question comparison](Test_Methods.md), F, G, X. 124 − 45 = 79 fewer second questions. Total prompts fell by 79/844 or 9.36% under ideal answers. |
+| 13 | [First question](Tests/Red_Team_Results.csv), [two-question comparison](Test_Methods.md) and [wider check](Tests/Radius_Check.csv). The first prompt isolated 414 vs 338 targets. Up to two prompts isolated 433 for either order. 124 − 45 = 79 fewer second questions. See F, G, X and [source code](Tests/Radius_Check.py). |
 | 14–15 | C, K–N, U. [Google Routes flyover context](https://developers.google.com/maps/documentation/routes/flyover-narrow). The ELS specification allows altitude and vertical accuracy. The table describes task fit and assumes no particular Indian centre receives those fields. |
 | 16 | [Level replay](Level_Study.md), S and T. The two margins are 4 and 10 metres. Map labels generate and score the same traces. |
 | 17 | [Proposed build](Build_Plan.md) and [Cup terms](https://iqoobuilderscup.reskilll.com/terms/). [60 exploratory](Tests/Sign_Graded.csv) plus [180 challenge](Tests/Hard_Sign_Graded.csv) images. Test 064 illustrates a hidden digit. |
@@ -21,7 +21,7 @@ The problem graph and screens are original design proposals. Figures below descr
 ## Additional reporting for slides 3 and 15
 
 - [MoRTH • Road Accidents in India 2024, para 1.3: 1,77,175 killed](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=34)
-- [Deccan Herald • 1.46 lakh cases against delivery riders in Bengaluru, 2023–25](https://www.deccanherald.com/india/karnataka/bengaluru/traffic-violations-by-delivery-agents-soar-in-bengaluru-146-lakh-cases-between-2023-2025-3808044)
+- [Metličar, Žula and Fijačko, Resuscitation Plus 20 (2024), 100766](https://pmc.ncbi.nlm.nih.gov/articles/PMC11415876/) · [PubMed 39309749](https://pubmed.ncbi.nlm.nih.gov/39309749/). Two Slovenian medical dispatchers logged 1,270 calls over two months. Of 905 eligible calls, 84 came from callers away from the scene (84 ÷ 905 = 9.28%, rounded to 9.3%). This measures caller separation across medical calls. It gives no estimate of Indian road crashes, stacked-road confusion, dispatch errors or the likely benefit of SayWhere.
 - [Deccan Herald • Karnataka 108 fills in the caller's location](https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Freal-time-tracking-gives-ambulance-services-faster-route-4016052)
 
 ## Source register

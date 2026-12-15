@@ -25,6 +25,7 @@ At Bengaluru’s Silk Board junction, [Silk Board Flyover](https://www.openstree
 | Question | Desk result | Design decision |
 |---|---|---|
 | [Can the track identify a layer?](Research/Level_Study.md) | At 8 m simulated shift and 4 m margin, 297 correct, 27 wrong and 396 unknown out of 720. | Start manually. Never use the caller’s level to assign the crash. |
+| [Could a single match still be wrong?](Research/Tests/Radius_Check.csv) | At an 18 m simulated shift, a wider check suppressed 215 wrong matches but also lost 97 correct ones. At 25 m it still left 48 errors. | Keep uncertainty visible and require confirmation. |
 | [Is adaptive order worth it?](Research/Test_Methods.md) | At 8 m shift and 10 m radius, 765 vs 844 prompts with ideal answers. When names are unknown, 891 vs 844. | Let a witness bypass names. Test the interaction against paper. |
 | [Can AI verify a sign?](Research/Tests/Hard_Sign_Graded.csv) | Windows OCR accepted all 15 cropped labels as plausible fragments. | Compare a separate entry with the scan and omit disputed details. |
 

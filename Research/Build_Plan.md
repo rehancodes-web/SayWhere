@@ -29,14 +29,20 @@ Hide the practice answer key from the model. Give it only a corrected transcript
 
 Compare the proposed model with the two-field manual baseline. Log role reversals, omissions, false facts, corrections, time, peak memory and heat separately. Any invented fact reaching the final sentence blocks that path. These are planned tests. Device support, language coverage and latency on iQOO 16 remain open. The first version can ship as a drill without a trained classifier or language model.
 
+## Day-three acceptance check
+
+Use a fresh installation with the maps already bundled. Turn on airplane mode, deny all runtime permissions and leave optional model files absent. Start a simulated call immediately. Choose separate roads, reverse them, choose the same road, and leave one unknown. Verify that the sentence changes with each edit, omits unsupported details and clears completely between attempts. No control may dial, send or require a permission to finish. If any step fails, pause optional work.
+
+The [wider search experiment](Test_Methods.md) is an optional way to flag ambiguity during the drill. Do not infer that a single map match is correct. Never use the caller’s estimated layer to fill a missing incident road.
+
 ## Five-day plan
 
 | Day | Android and interaction | Maps and evaluation |
 |---|---|---|
 | 1 | Check available offline models. Build the inert start and manual path | Package three fictional scenes and a Silk Board extract |
 | 2 | Add separate witness and incident fields. Replay map matching | Check response templates, missing names and two elevated roads |
-| 3 | Add prompts, editable response and sign check. Try local voice only if supported | Replay synthetic approaches. Keep tracking off by default |
-| 4 | Compare manual and assisted entries. Disable missing models | Test denial, cropping, decoys, process loss and accessibility |
+| 3 | Finish editable read-back and the printed sign check | Replay synthetic approaches. Keep tracking off by default |
+| 4 | Compare entries and try local voice only if supported. Disable missing models | Test denial, cropping, decoys, process loss and accessibility |
 | 5 | Rehearse the drill, caption the recording and freeze the build | Publish the device, counts, untested cases and all failures |
 
 Proposed split for team confirmation. Rehan covers Android, Hrishikesh covers maps and evaluation. Swap roles for verification. Cut live location first. If a sensor or model is unavailable, retain the manual exercise and report the missing test.

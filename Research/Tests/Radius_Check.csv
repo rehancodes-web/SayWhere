@@ -1,0 +1,10 @@
+shift_m,answer_condition,prompts_each_strategy,initial_exact,initial_wrong,initial_open,retained_exact,retained_wrong,final_open
+8,ideal,765,433,0,287,192,0,528
+8,unknown name,891,338,0,382,129,0,591
+8,reverse level,765,123,291,306,70,106,544
+18,ideal,406,157,215,348,60,0,660
+18,unknown name,423,128,208,384,46,0,674
+18,reverse level,406,69,291,360,12,55,653
+25,ideal,321,97,281,342,46,48,626
+25,unknown name,344,76,275,369,37,47,636
+25,reverse level,323,51,312,357,18,74,628
