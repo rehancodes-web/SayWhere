@@ -16,9 +16,22 @@
 - N  [SayWhere • 32 problem and solution pairs](https://github.com/rehancodes-web/SayWhere/blob/main/research/Branches.md)
 - O  [SayWhere • pilot design](https://github.com/rehancodes-web/SayWhere/blob/main/research/Pilot.md)
 - P  [SayWhere • methods and limitations](https://github.com/rehancodes-web/SayWhere/blob/main/research/Methods.md)
-- Q  [Android • emergency dialer](https://developer.android.com/reference/android/content/Intent#ACTION_CALL)
+- Q  [Android • dialer intent (ACTION_DIAL)](https://developer.android.com/reference/android/content/Intent#ACTION_DIAL)
 - R  [Cup • Round 1 criteria](https://iqoobuilderscup.reskilll.com/)
 - S  [SayWhere • pointing error model](https://github.com/rehancodes-web/SayWhere/blob/main/research/Sensitivity.csv)
 - T  [SayWhere • mapped crossing clusters](https://github.com/rehancodes-web/SayWhere/blob/main/research/Bengaluru-Stacked-Roads.geojson)
 - U  [what3words • choosing another square](https://support.what3words.com/en/articles/1522114)
 - V  [Prior work • US20200413217A1](https://patents.google.com/patent/US20200413217A1/en)
+- W  [Deccan Herald • Karnataka 108 fills in the caller's location](https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Freal-time-tracking-gives-ambulance-services-faster-route-4016052)
+- X  [ML Kit • supported scripts (no Kannada)](https://developers.google.com/ml-kit/vision/text-recognition/v2/languages)
+- Y  [Amazon India • road safety workshops for 80,000 delivery associates](https://press.aboutamazon.com/in/news/operations/2026/3/amazon-india-rolls-out-road-safety-training-workshops-for-80-000-delivery-associates-and-truck-drivers)
+- Z  [PIB • Good Samaritan rules under MV Act s.134A](https://pib.gov.in/PressReleasePage.aspx?PRID=1660551)
+
+## Other references in the speaker notes
+
+- [Home Affairs • SHOUT launch, 29 Nov 2018](https://www.mha.gov.in/sites/default/files/PressReleaseHP_ERSS_Launch_29112018.pdf)
+- [ThePrint • Karnataka ambulance command centre](https://theprint.in/india/karnataka-launches-centralised-command-and-control-centre-for-emergency-ambulance-services/2941051/)
+- [Rajmargyatra • app listing](https://apps.apple.com/in/app/rajmargyatra/id6449488412)
+- [Storyboard18 • Zomato rider safety training](https://www.storyboard18.com/how-it-works/with-gig-workers-strike-10-minute-delivery-rule-scrapped-zomato-rolls-out-safety-training-for-its-riders-87620.htm)
+- [ML Kit • terms, including usage data](https://developers.google.com/ml-kit/terms)
+- [AZB Partners • DPDP Rules phased dates](https://www.azbpartners.com/bank/indias-digital-personal-data-protection-act-phased-rollout-and-key-compliance-milestones/)

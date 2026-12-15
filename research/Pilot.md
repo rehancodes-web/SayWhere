@@ -2,13 +2,15 @@
 
 **Question.** Can a listener identify the incident road from the first description, with fewer follow-ups and no delay before the simulated call?
 
-Use ten consenting adults as witnesses. Assign a fresh listener to each witness. Rotate three fictional scenes across the three methods in [Pilot.csv](Pilot.csv). Keep the listener blind to the method, source diagram and correct answer. Do not use real emergency numbers, personal information, traffic exposure or patient images. All simulated call controls are inert.
+Use ten consenting adults as witnesses. Assign a fresh listener to each witness. Rotate three fictional scenes across the three methods in [Pilot.csv](Pilot.csv). Keep the listener blind to the method, source diagram and correct answer. Do not use real emergency numbers, personal information, traffic exposure or patient images. All simulated call controls are inert, and the app opens on "Training simulation. No one will be contacted."
 
 ## Conditions
 
-A. Paper script with the same underlying map and questions.
-B. Level first, followed by road name if it distinguishes alternatives.
-C. Adaptive order, followed by the other question when useful.
+A. Map pin only: the listener gets the caller's pin and the witness's own words.
+B. Paper script: the witness reads a fixed level-then-name script with the same map.
+C. SayWhere: adaptive order, followed by the other question when useful.
+
+Level-first versus adaptive order stays a desk comparison (see Methods). Ten people cannot separate two orders that isolate the same 433 cases in simulation.
 
 Do not introduce sign recognition into just one condition. Evaluate it separately using the same prompts with and without a suggested reading. The witness must independently verify the sign belongs to the incident and the full number is visible. Omit any uncertain detail.
 
