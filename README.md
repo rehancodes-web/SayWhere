@@ -2,7 +2,7 @@
 
 > “I’m on the flyover. The crash is below me.”
 
-A witness and an injured rider can be on different roads at the same horizontal position. SayWhere is a proposed Android tool for describing the incident road to an emergency call-taker. **Call 112 first. Never wait for a scan or a location fix.** The first build is a training drill that contacts no one.
+Every emergency location in India is a flat dot on a map, so a witness on a flyover and an injured rider on the road below can share the same point. SayWhere is a proposed Android tool that works out which level of road the phone is on from its own sensors (path history, and air pressure where the phone has a barometer), then helps the witness tell the call-taker which road the crash is on. **Call 112 first. Never wait for a scan or a location fix.** The first build is a training drill that contacts no one.
 
 **[Download the Round 1 PowerPoint](https://github.com/rehancodes-web/SayWhere/raw/refs/heads/main/SayWhere.pptx)** · [View the evidence index](research/Sources.md) · [Read the study methods](research/Methods.md) · [Build and test plan](research/Build-Plan.md)
 

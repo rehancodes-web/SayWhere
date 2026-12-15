@@ -27,7 +27,13 @@ Every figure in [SayWhere.pptx](../SayWhere.pptx), by slide. Checked 15 December
 - [SayWhere • second questions, 124 vs 45](Bench/second-questions.csv), [source data](Bench/redteam.csv) and [script](Bench/redteam.py)
 - [SayWhere • position-shift tests](Bench/offset-tests.csv) and [what the numbers mean](Methods.md)
 
+## Slide 7 • Prior work on elevated-road detection
+- [Alibaba Cloud • Amap elevated-road recognition, 99.1% precision](https://www.alibabacloud.com/blog/amaps-transformation-from-navigation-positioning-to-high-precision-positioning_596546)
+- [PolyU • barometer-assisted smartphone localization in multilayer road networks, 2023](https://research.polyu.edu.hk/en/publications/barometer-assisted-smartphone-localization-for-vehicle-navigation/)
+
 ## Slide 8 • Why does this need a phone?
+- [Bosch • BMP390 pressure sensor, relative accuracy ±0.03 hPa](https://bosch-sensortec.com/products/environmental-sensors/pressure-sensors/bmp390)
+- [iQOO • iQOO 15 specifications (no barometer listed)](https://iqoo.com/en/products/param/iqoo-15)
 - [Android • position sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_position)
 - [ML Kit • on-device text recognition](https://developers.google.com/ml-kit/vision/text-recognition/v2/android) and [supported scripts (no Kannada)](https://developers.google.com/ml-kit/vision/text-recognition/v2/languages)
 - [ML Kit • terms, including usage data](https://developers.google.com/ml-kit/terms): why the demo runs in airplane mode
