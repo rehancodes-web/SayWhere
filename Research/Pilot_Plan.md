@@ -10,7 +10,7 @@ Print [the practice cards](Practice_Cards.pdf) single-sided. Give the witness on
 
 - A. **Pin only**. The witness explains the scene unaided. No printed prompts.
 - B. **Paper**. Add page 4, a fixed level-then-name script and a sentence with blanks.
-- C. **SayWhere**. Add the proposed adaptive prompts and editable sentence from the same information. Keep scanning and live sensor suggestions off. Run only after the drill is built. A facilitator reading from a card cannot count as an app result.
+- C. **SayWhere**. Add the proposed adaptive prompts and editable sentence from the same information. Keep scanning, speech coaching and live sensor suggestions off. Run only after the drill is built. A facilitator reading from a card cannot count as an app result.
 
 All three start with the same inert contact control. Reveal the diagram, start the timer, and record the first press. Then ask for the initial description. Record the listener's first choice before allowing any clarifying questions. The witness may end the task at any time.
 
@@ -33,6 +33,10 @@ Use the [30 blank rows](Pilot_Scores.csv) in assigned order. Each witness gets e
 - Advance only if SayWhere produces at least two more correct initial reports out of ten than paper, no additional wrong details, no later median mock contact, and no safety stop. Report the pin comparison too. Treat any missing safety timing as inconclusive. Review individual delays before continuing. If paper ties or wins, keep paper. These are team design criteria. Ten pairs cannot establish a population effect.
 - Stop for any outgoing action, required task before mock contact, or unconfirmed detail inserted as fact. A follow-up with unfamiliar roads and another with no tool after two weeks should test familiarity and recall separately.
 - Evaluate the camera in a separate, counterbalanced sign exercise under the [build plan](Build_Plan.md). Avoid changing multiple features during the primary trial.
+
+## Does the skill transfer after two weeks?
+
+Use fresh groups for a separate proposed comparison. Randomly assign a paper or phone exercise of equal duration. At two weeks, use a previously unseen fictional crossing with no prompts, a listener unaware of the training method and the same first-report scoring. Include both a same-road case and a caller on another level. Report missed follow-ups by group. A person who rehearsed both methods in the initial study cannot isolate the effect of either one. Do not treat an immediate assisted score as evidence of retention.
 
 ## Proposed adoption
 

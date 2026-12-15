@@ -2,7 +2,7 @@
 
 The presentation compares two ways of ordering questions. Neither has been tested on emergency calls. The model uses map labels as the answers, so it tests distinguishability under ideal replies. It does not test a witness's ability to identify a road, a phone's real bearing accuracy or ambulance response.
 
-## Deck slides 9, 19 and 20 • Up to two questions
+## Deck slides 9, 11 and 13 • Up to two questions
 
 [Source data](Tests/Red_Team_Results.csv) · [Follow-up counts](Tests/Second_Questions.csv) · [Reproduction script](Tests/Red_Team.py) · [Geography and sources](Geography.md)
 
@@ -20,6 +20,12 @@ The level-first rule checks bridge status, then name when useful. The adaptive r
 At the 8 m shift, 124 minus 45 gives 79 fewer cases requiring a second question. No timing was measured. At 18 m with a 10 m search, 454 cases exclude the target entirely. A wrong singleton is possible in both strategies. At 20 m or 30 m the target is inside by construction. The assumptions favour good labels. Rerunning on the same city is not independent validation.
 
 To replicate, use a separate copy with Python 3.14 and Shapely 2.2. Run python Red_Team.py from Research/Tests. Rows both and follow are the level-first and adaptive two-step strategies. The script now writes follow-up and total prompt counts to Second_Questions.csv. A prompt counts if it offers a valid split, even when the answer is unknown. No available split means no prompt. For example, a name can be the only question offered. Do not assume that every case has a first question.
+
+## Which detail could distinguish two roads?
+
+[Pair audit](Tests/Drill_Audit.csv) · [Reproduce with Python 3.10 or later](Tests/Drill_Audit.py)
+
+For slide 13, take just the two roads at each of 45 mapped crossings. Require two present, distinct normalised names for a name contrast. Compare positive layer with ground for a coarse level contrast. In 24 pairs one or both names are absent, 18 offer both contrasts, and three have two elevated roads with different names. One example is Silk Board Flyover and Silk Board Interchange at 4P3-JM5-T9J4. In 42 pairs a missing layer was assumed to mean ground. Remove that assumption and only the 21 name contrasts remain. This describes potential training questions, not field identification or 45 separate junctions. It differs from the larger-radius prompt experiment, which includes other roads nearby.
 
 ## How much does road-name knowledge matter?
 

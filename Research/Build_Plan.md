@@ -2,14 +2,41 @@
 
 Round 1 contains an idea, screen concepts and desk research. The proposed Round 2 prototype would be built during 16–20 December, subject to selection and the [Cup terms](https://iqoobuilderscup.reskilll.com/terms/). The intended final device is the iQOO 16. Device performance is unknown.
 
+## On-device processing and the role of each model
+
+SayWhere proposes **local inference after setup**. Model and language files may require an initial download. Prepare them before practice, check availability and test in airplane mode. The app needs no cloud model, inference endpoint or account. Service setup and diagnostics are separate from processing. Review [ML Kit data terms](https://developers.google.com/ml-kit/terms) before any deployment. Never switch silently to a remote recognizer.
+
+| Input | Intended operation | If evidence is missing |
+|---|---|---|
+| Short foreground location track | Use [Fused Location](https://developers.google.com/android/reference/com/google/android/gms/location/FusedLocationProviderClient) and local road lines. Rank layers by their mean distance from the last four fixes. See [replay](Level_Study.md). | A fresh launch cannot supply a prior track. Manual or unknown is the starting state. |
+| Speed, heading and optional [relative pressure](https://developer.android.com/develop/sensors-and-location/sensors_position) | A later LiteRT classifier could score path fit, heading agreement and pressure change during a known approach. Measure against map matching alone. Reserve unseen crossings by junction, keeping all shifts of one trace together. | No calibrated phone results exist. Discard pressure if missing or inconsistent. Keep the simpler rule unless the classifier improves errors at comparable coverage. |
+| Road names and levels | A deterministic [question rule](Test_Methods.md) compares remaining choices. If both roads are elevated, ask their names. Skip unfamiliar names. | Never promote a single remaining road to confirmed. An empty set permits free description. |
+| Speech in a fictional drill | Use Android [on-device recognition](https://developer.android.com/reference/android/speech/SpeechRecognizer) only after checking service and language availability. Let the rider correct the transcript. Try a local quantized Gemma model through [LiteRT-LM for Android](https://ai.google.dev/edge/litert-lm/android) to label exact spans for caller and crash. | If language files, memory or accelerator support are insufficient, fall back to two labelled fields. No microphone during emergency calls. |
+| Printed sign | Request a single [CameraX](https://developer.android.com/media/camera/camerax/analyze) frame, crop to the sign, rotate correctly and run [bundled ML Kit](https://developers.google.com/ml-kit/vision/text-recognition/v2/android) locally. Release the frame after processing. | Collect the rider’s digits independently first. Omit any incomplete, unrelated or disputed number. |
+| Confirmed fields | Kotlin validates each role against the transcript and selected roads. A fixed template assembles the incident first, caller last. Offer [TextToSpeech](https://developer.android.com/reference/android/speech/tts/TextToSpeech) only with an installed offline voice. | An unsupported [script](https://developers.google.com/ml-kit/vision/text-recognition/v2/languages), ambiguous role or failed model leaves manual entry and visible text available. |
+
+### How to challenge the language model
+
+Hide the practice answer key from the model. Give it only a corrected transcript. Ask for two spans or unknown. Reject any generated number, unsupported name or span outside the transcript. Even exact spans can be assigned to the wrong role. Display both fields for confirmation, then compare with the separate scene key. Neither a map nor an LLM may overrule a rider. No stored recording, real call or automatic send is required.
+
+| Fictional utterance | Expected response |
+|---|---|
+| “I’m on the flyover. The crash is below.” | Caller above, crash below. Leave the road name open. |
+| “The crash is on the flyover. I’m below.” | Same terms, reversed roles. A keyword list alone fails this test. |
+| “I’m on Depot Road.” | Incident unknown. Ask once or skip. |
+| “We’re both on Station Link.” | Permit the same road for both. |
+| “It’s on the ramp. Wait, I’m not sure.” | Withhold the disputed road. |
+
+Compare the proposed model with the two-field manual baseline. Log role reversals, omissions, false facts, corrections, time, peak memory and heat separately. Any invented fact reaching the final sentence blocks that path. These are planned tests. Device support, language coverage and latency on iQOO 16 remain open. The first version can ship as a drill without a trained classifier or language model.
+
 ## Five-day plan
 
 | Day | Android and interaction | Maps and evaluation |
 |---|---|---|
-| 1 | Build the inert start screen and editable manual path | Package three fictional scenes and a Silk Board extract |
-| 2 | Add separate witness and incident fields with unknown options | Check response templates, missing names and two elevated roads |
-| 3 | Integrate the prompt order and explicit reject button | Replay synthetic approaches. Keep tracking off by default |
-| 4 | Compare an independent entry with bundled sign recognition | Test denial, cropping, decoys, process loss and accessibility |
+| 1 | Check available offline models. Build the inert start and manual path | Package three fictional scenes and a Silk Board extract |
+| 2 | Add separate witness and incident fields. Replay map matching | Check response templates, missing names and two elevated roads |
+| 3 | Add prompts, editable response and sign check. Try local voice only if supported | Replay synthetic approaches. Keep tracking off by default |
+| 4 | Compare manual and assisted entries. Disable missing models | Test denial, cropping, decoys, process loss and accessibility |
 | 5 | Rehearse the drill, caption the recording and freeze the build | Publish the device, counts, untested cases and all failures |
 
 Proposed split for team confirmation. Rehan covers Android, Hrishikesh covers maps and evaluation. Swap roles for verification. Cut live location first. If a sensor or model is unavailable, retain the manual exercise and report the missing test.

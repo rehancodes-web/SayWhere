@@ -1,0 +1,46 @@
+pair,cell,road_a,road_b,contrast,assumed_ground,contrast_without_assumption
+1,4P3-JM5-6MP8,Outer Ring Road,Silk Board Flyover,either,1,1
+2,4P3-JM5-6MPJ,Outer Ring Road,Silk Board Flyover,either,1,1
+3,4P3-JM5-57FT,5th Cross Road,Ramp A,either,1,1
+4,4P3-JM5-57F5,5th Cross Road,Silkboard Double Decker Flyover,either,1,1
+5,4P3-JM5-5864,,Silkboard Double Decker Flyover,level only,1,0
+6,4P3-JM5-T2T2,Silk Board Flyover,,level only,1,0
+7,4P3-JM5-6MTL,Silk Board Flyover,Outer Ring Road,either,1,1
+8,4P3-JM5-6K67,Silk Board Flyover,,level only,1,0
+9,4P3-JM5-6MTL,Silk Board Flyover,,level only,1,0
+10,4P3-JM5-T9J4,Silk Board Flyover,Silk Board Interchange,name only,0,1
+11,4P3-JM5-TC82,Silk Board Flyover,Srinagar - Kanyakumari Highway,either,1,1
+12,4P3-JM5-T22P,Silk Board Flyover,,level only,1,0
+13,4P3-JM5-T2P6,Silk Board Flyover,,level only,1,0
+14,4P3-JM5-TC9C,Silk Board Flyover,Outer Ring Road,either,1,1
+15,4P3-JM5-TC69,Silk Board Flyover,Silk Board Interchange,name only,0,1
+16,4P3-JM5-TC74,Silk Board Flyover,Srinagar - Kanyakumari Highway,either,1,1
+17,4P3-JM5-T25F,Silk Board Flyover,,level only,1,0
+18,4P3-JM5-6K6K,Silk Board Flyover,,level only,1,0
+19,4P3-JM5-6PJ4,,Silkboard Double Decker Flyover,level only,1,0
+20,4P3-JM5-6TFM,,Silkboard Double Decker Flyover,level only,1,0
+21,4P3-JM5-TFTF,,Silk Board Interchange,level only,1,0
+22,4P3-JM5-T7KM,Srinagar - Kanyakumari Highway,Silkboard Double Decker Flyover,either,1,1
+23,4P3-JM5-58M5,,Silkboard Double Decker Flyover,level only,1,0
+24,4P3-JM5-M2M5,Outer Ring Road,,level only,1,0
+25,4P3-JM5-649L,Silkboard Double Decker Flyover,,level only,1,0
+26,4P3-JM5-58PF,Silkboard Double Decker Flyover,Silk Board Flyover,either,1,1
+27,4P3-JM5-585P,Silkboard Double Decker Flyover,Silk Board Flyover,either,1,1
+28,4P3-JM5-63K7,Silkboard Double Decker Flyover,,level only,1,0
+29,4P3-JM5-5PMF,,Ramp A,level only,1,0
+30,4P3-JM5-5P4J,,Silkboard Double Decker Flyover,level only,1,0
+31,4P3-JM5-M2LP,35th Main Road,,level only,1,0
+32,4P3-JM5-6PK6,Outer Ring Road,Silkboard Double Decker Flyover,either,1,1
+33,4P3-JM5-TFP3,,Silk Board Interchange,level only,1,0
+34,4P3-JM5-P79K,,Silk Board Interchange,level only,1,0
+35,4P3-JM5-T93F,Srinagar - Kanyakumari Highway,Silk Board Interchange,either,1,1
+36,4P3-JM5-6PM3,Outer Ring Road,Silkboard Double Decker Flyover,either,1,1
+37,4P3-JM6-KL4K,,Silk Board Interchange,level only,1,0
+38,4P3-JM5-6TM8,,Silk Board Interchange,level only,1,0
+39,4P3-JM5-56K3,3rd cross Road,Ramp A,either,1,1
+40,4P3-JM5-5568,3rd cross Road,Silkboard Double Decker Flyover,either,1,1
+41,4P3-JM5-T9C6,Silk Board Interchange,Silkboard Double Decker Flyover,name only,0,1
+42,4P3-JM5-TC6C,Silk Board Interchange,Srinagar - Kanyakumari Highway,either,1,1
+43,4P3-JM5-M4F8,,,level only,1,0
+44,4P3-JM5-T272,Silkboard Double Decker Flyover,,level only,1,0
+45,4P3-JM5-P3FF,Ramp A,36th Main Road,either,1,1

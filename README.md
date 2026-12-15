@@ -6,7 +6,9 @@
 
 Team Code Larpers · Rehan Nadaf and Hrishikesh · iQOO Builders Cup India · Open Innovation
 
-SayWhere is a proposed Android training drill for riders who witness a crash at a stacked junction. The rider marks two places, checks the road and practises a short sentence a listener can act on. The phone chooses which question to ask first. Its camera can independently read a printed landmark so the rider can catch a mismatch before repeating a number.
+SayWhere is an Android concept for crash witnesses, starting with delivery riders. They practise marking the caller and crash separately. If both roads are elevated, the phone asks for a name. If a name is missing, it asks about the level. Only confirmed details enter a short report.
+
+The phone matches a recent GPS path to offline roads when available. Camera AI cross-checks a printed sign. In drills, local speech recognition and Gemma can flag swapped caller and crash details. No cloud inference is planned. Missing model or history? Use manual fields or say unknown.
 
 **In a real emergency, call 112 first and follow the operator.** The proposed drill contacts nobody. This submission contains screen concepts and desk research. No Android build, dispatcher integration or user-study result is claimed.
 
@@ -16,7 +18,7 @@ SayWhere is a proposed Android training drill for riders who witness a crash at 
 
 At Bengaluru’s Silk Board junction, [Silk Board Flyover](https://www.openstreetmap.org/way/40696221) and [Outer Ring Road](https://www.openstreetmap.org/way/27555707) share DIGIPIN 4P3-JM5-6MP8 at their mapped crossing. Even the caller’s exact altitude would leave the incident road uncertain.
 
-![Same fictional incident, compared scene by scene](Images/With_And_Without_SayWhere.png)
+[Compare the same fictional incident with and without SayWhere](Images/With_And_Without_SayWhere.png)
 
 ## What the evidence changed
 
@@ -26,14 +28,16 @@ At Bengaluru’s Silk Board junction, [Silk Board Flyover](https://www.openstree
 | [Is adaptive order worth it?](Research/Test_Methods.md) | At 8 m shift and 10 m radius, 765 vs 844 prompts with ideal answers. When names are unknown, 891 vs 844. | Let a witness bypass names. Test the interaction against paper. |
 | [Can AI verify a sign?](Research/Tests/Hard_Sign_Graded.csv) | Windows OCR accepted all 15 cropped labels as plausible fragments. | Compare a separate entry with the scan and omit disputed details. |
 
-## Read the pitch
+## Round 1 reading guide
 
-Slides 1–13 form the live pitch. Slides 14–24 cover prior work, 20 failure modes, the map audit, sensitivity tests, AI, adoption, the original solution map and source links. The PowerPoint and PDF contain the same slides.
+The [23-slide presentation](SayWhere_Presentation.pdf) is the complete idea submission. Slide 9 maps the four equal criteria to the pitch.
 
-- **Innovation** · Slides 5, 9, 14 and 20 compare the two-location report, question order and alternatives.
-- **Mobile relevance** · Slides 6–8, 10 and 21 show the manual path, optional foreground track and on-device sign check.
-- **Feasibility** · Slides 8–11 and 19 accompany the [five-day plan](Research/Build_Plan.md) and [reproducible tests](Research/Tests/).
-- **Real-world impact** · Slides 3, 12 and 22 lead to the [pilot protocol](Research/Pilot_Plan.md), [printable practice cards](Research/Practice_Cards.pdf) and [blank score sheet](Research/Pilot_Scores.csv).
+| Criterion | Where to look |
+|---|---|
+| Innovation | Slides 13–15 compare two positions, [crossing-specific questions](Research/Tests/Drill_Audit.csv) and existing location systems. |
+| Mobile relevance | Slides 10–12 and 16 show the phone workflow and [on-device design](Research/Build_Plan.md). |
+| Feasibility | Slides 11–12 and 17 separate the five-day scope from optional models and [desk tests](Research/Test_Methods.md). |
+| Real-world impact | Slides 3 and 18 describe the users and [proposed study](Research/Pilot_Plan.md) with [practice cards](Research/Practice_Cards.pdf) and a [blank score sheet](Research/Pilot_Scores.csv). |
 
 The [original 32 design ideas](Research/Problem_Tree.md) explain why we chose witness communication. We do not know the local rate of wrong-road reports or how this tool would affect response times.
 
