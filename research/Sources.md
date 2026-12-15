@@ -35,3 +35,30 @@
 - [Storyboard18 • Zomato rider safety training](https://www.storyboard18.com/how-it-works/with-gig-workers-strike-10-minute-delivery-rule-scrapped-zomato-rolls-out-safety-training-for-its-riders-87620.htm)
 - [ML Kit • terms, including usage data](https://developers.google.com/ml-kit/terms)
 - [AZB Partners • DPDP Rules phased dates](https://www.azbpartners.com/bank/indias-digital-personal-data-protection-act-phased-rollout-and-key-compliance-milestones/)
+
+## Problem-tree evidence (checked 15 December 2026)
+
+Figures on slides 3 and 15–19 and in the evidence column of [Branches](Branches.md). Older survey figures are dated wherever they are used.
+
+- [MoRTH • Road Accidents in India 2024, para 1.3: 1,77,175 killed](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=34)
+- [MoRTH 2024, table 1.5: rear-end crashes 21.1% of deaths](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=39)
+- [MoRTH 2024: 2,385 pothole deaths](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=67)
+- [MoRTH 2024, table 3.3: 54,122 killed without a helmet](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=79)
+- [MoRTH 2024, table 4.4: two-wheeler riders 46.2% of deaths](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf#page=98)
+- [Rajya Sabha, 12 Mar 2025: 13,795 black spots, 5,036 with long-term fixes](https://rsdebate.nic.in/bitstream/123456789/757577/1/PQ_267_12032025_U1538_p385_p386.pdf)
+- [SaveLIFE Foundation • 2018 national study on the Good Samaritan law](https://savelifefoundation.org/wp-content/uploads/2018/11/NATIONAL-STUDY-ON-IMPACT-OF-GOOD-SAMARITAN-LAW.pdf)
+- [Autocar Pro • SaveLIFE truck driver study, 2020](https://www.autocarpro.in/news-national/most-truck-drivers-in-india-are-sleep-deprived-compromise-road-safety-savelifeshardhitting-report-55710)
+- [MoRTH • draft GSR 184(E), March 2025](https://morth.gov.in/sites/default/files/notifications_document/GSR%20184(E)%20dated%20the%2020th%20March%202025.pdf)
+- [Deccan Herald • 1.46 lakh cases against delivery riders in Bengaluru](https://www.deccanherald.com/india/karnataka/bengaluru/traffic-violations-by-delivery-agents-soar-in-bengaluru-146-lakh-cases-between-2023-2025-3808044)
+- [Deccan Herald • AI signals skipping amber](https://www.deccanherald.com/india/karnataka/bengaluru/city-s-ai-traffic-signals-cut-out-amber-push-riders-into-red-alert-3718264)
+- [Indian Pediatrics, June 2023 • bleeding control](https://indianpediatrics.net/june2023/443.pdf)
+- [Scroll • Koppal, 2017](https://scroll.in/latest/828337/scroll_in)
+- [Free Press Journal • Bhopal victim identified three days later](https://www.freepressjournal.in/bhopal/bhopal-news-body-of-accident-victim-identified-3-days-later-kin-allege-police-negligence-as-family-informed-72-hours-after-october-19-mishap)
+- [MoRTH • Rah-Veer scheme guidelines](https://morth.nic.in/sites/default/files/Scheme-Guidelines-on-RahVeer.pdf)
+- [Cureus, Feb 2025 • golden-hour arrival at one Maharashtra hospital](https://assets.cureus.com/uploads/original_article/pdf/336199/20250209-885723-2s0rma.pdf)
+- [Journal of Education and Health Promotion, 2021 • Puducherry golden-hour study](https://jehp.mui.ac.ir/article_28881.html)
+- [JFMPC 2024 • ambulance reachability on national highways](https://rcastoragev2.blob.core.windows.net/62fd2fae694ee7d91536490d9cd1e2db/JFMPC-13-704.PMC11006034.pdf)
+- [Deccan Herald opinion • NIMHANS neurotrauma referral study](https://deccanherald.com/opinion/the-race-against-time-fixing-the-lag-in-neurotrauma-care-4093747)
+- [PIB, Feb 2026 • PM RAHAT cashless treatment](https://pib.gov.in/PressReleasePage.aspx?PRID=2228172)
+
+Not used because they could not be confirmed: 1,84,769 deaths in 2025 (press only, conflicts with Parliament answers), “73% of riders who died had no helmet” (a misreading of the 72.9% driver share), “only 2% of first responders trained” and “59% of trauma deaths were referred on”.
